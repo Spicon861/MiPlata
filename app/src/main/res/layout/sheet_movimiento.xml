@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Detalle de un movimiento (hoja inferior). Lo llena DetalleMovimiento.java:
+     encabezado, todos los datos, dónde ocurrió (con mapa) y botones Editar / Eliminar. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_padding"
+        android:paddingTop="@dimen/space_md"
+        android:paddingBottom="@dimen/space_lg">
+
+        <!-- Encabezado: ícono + título + "Categoría · Gasto" -->
+        <LinearLayout style="@style/Widget.MiPlata.ListItem">
+
+            <ImageView
+                android:id="@+id/ivIcono"
+                style="@style/Widget.MiPlata.CategoryIcon"
+                android:importantForAccessibility="no"
+                app:tint="@color/white"
+                tools:backgroundTint="@color/expense"
+                tools:src="@drawable/ic_restaurant"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/space_md"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvTitulo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.MiPlata.Subtitle"
+                    tools:text="Carulla Express"/>
+
+                <TextView
+                    android:id="@+id/tvSubtitulo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"
+                    tools:text="Alimentación · Gasto"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvMonto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:textAppearance="@style/TextAppearance.MiPlata.Display"
+            tools:text="-$ 185.000"
+            tools:textColor="@color/expense"/>
+
+        <!-- Solo para fechas futuras -->
+        <TextView
+            android:id="@+id/tvProgramado"
+            style="@style/Widget.MiPlata.Badge"
+            android:layout_marginTop="@dimen/space_xs"
+            android:text="Programado · aún no cuenta en tu balance"
+            android:textColor="@color/info"
+            android:backgroundTint="@color/info_container"
+            android:visibility="gone"
+            tools:visibility="visible"/>
+
+        <!-- Todos los datos (filas item_dato.xml que agrega DetalleMovimiento) -->
+        <TextView
+            style="@style/Widget.MiPlata.InputLabel"
+            android:layout_marginTop="@dimen/space_lg"
+            android:text="Detalles"/>
+
+        <LinearLayout
+            android:id="@+id/contenedorDatos"
+            style="@style/Widget.MiPlata.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingVertical="@dimen/space_xs"/>
+
+        <!-- Dónde ocurrió -->
+        <TextView
+            style="@style/Widget.MiPlata.InputLabel"
+            android:layout_marginTop="@dimen/space_lg"
+            android:text="Dónde ocurrió"/>
+
+        <!-- El MapView se agrega desde Java (modo liviano) solo si hay clave de Maps -->
+        <FrameLayout
+            android:id="@+id/contenedorMapa"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:layout_marginBottom="@dimen/space_sm"
+            android:background="@drawable/bg_card_white"
+            android:clipToOutline="true"
+            android:visibility="gone"
+            tools:visibility="visible"/>
+
+        <LinearLayout
+            style="@style/Widget.MiPlata.ListItem"
+            android:minHeight="@dimen/touch_target">
+
+            <ImageView
+                android:id="@+id/ivLugar"
+                android:layout_width="@dimen/icon_sm"
+                android:layout_height="@dimen/icon_sm"
+                android:src="@drawable/ic_location"
+                android:importantForAccessibility="no"
+                app:tint="@color/brand_text"/>
+
+            <TextView
+                android:id="@+id/tvLugar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/space_sm"
+                android:textAppearance="@style/TextAppearance.MiPlata.Body"
+                tools:text="Cra. 7 #61-47, Bogotá"/>
+
+            <TextView
+                android:id="@+id/btnAbrirMapa"
+                style="@style/Widget.MiPlata.Link"
+                android:text="Abrir en Maps"/>
+
+        </LinearLayout>
+
+        <!-- Acciones (en la demo se reemplazan por un aviso) -->
+        <LinearLayout
+            android:id="@+id/accionesMovimiento"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/btnEliminar"
+                style="@style/Widget.MiPlata.Button.Secondary"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="@dimen/space_xs"
+                android:contentDescription="Eliminar movimiento">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_sm"
+                    android:layout_height="@dimen/icon_sm"
+                    android:layout_marginEnd="@dimen/space_sm"
+                    android:src="@drawable/ic_delete"
+                    android:importantForAccessibility="no"
+                    app:tint="@color/expense"/>
+
+                <TextView
+                    style="@style/Widget.MiPlata.ButtonText"
+                    android:text="Eliminar"
+                    android:textColor="@color/expense"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnEditar"
+                style="@style/Widget.MiPlata.Button.Primary"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/space_xs"
+                android:contentDescription="Editar movimiento">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_sm"
+                    android:layout_height="@dimen/icon_sm"
+                    android:layout_marginEnd="@dimen/space_sm"
+                    android:src="@drawable/ic_edit_note"
+                    android:importantForAccessibility="no"
+                    app:tint="@color/white"/>
+
+                <TextView
+                    style="@style/Widget.MiPlata.ButtonText"
+                    android:text="Editar"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvAvisoDemo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:gravity="center"
+            android:text="Los movimientos de ejemplo no se pueden editar ni eliminar."
+            android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

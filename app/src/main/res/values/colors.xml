@@ -12,6 +12,9 @@
     <!-- Colores de marca MiPlata -->
     <color name="brand_primary">#00B074</color>
     <color name="brand_hover">#009763</color>
+    <!-- Verde de marca para TEXTO (enlaces, etiquetas): brand_primary no
+         tiene contraste suficiente sobre blanco para leerse como texto -->
+    <color name="brand_text">#007A52</color>
     <color name="surface_base">#F8F9FF</color>
     <color name="surface_input">#F1F4F9</color>
     <color name="ink_primary">#0F172A</color>
@@ -39,4 +42,32 @@
     <color name="chart_slice_2">#565E74</color>
     <color name="chart_slice_3">#53DE9E</color>
     <color name="chart_slice_4">#FF6963</color>
+
+    <!-- ===== Colores con significado =====
+         Verde y rojo se reservan para el dinero: verde = ingreso (entra plata),
+         rojo = gasto (sale plata). No usarlos para decorar ni para categorías.
+         Ámbar = advertencia (algo por vencer). Los íconos de categoría van en
+         gris neutro para no competir con estos colores. -->
+    <color name="income">#047857</color>
+    <color name="income_container">#D1FAE5</color>
+    <color name="expense">#DC2626</color>
+    <color name="expense_container">#FEE2E2</color>
+    <!-- Barras de días que no son hoy en el gráfico semanal -->
+    <color name="expense_soft">#F4A3A3</color>
+    <color name="warning">#B45309</color>
+    <color name="warning_container">#FEF3C7</color>
+    <color name="neutral_icon">@color/ink_secondary</color>
+    <color name="neutral_container">@color/surface_container</color>
+
+    <!-- Categorías en gráficos: sin verde ni rojo, en este orden fijo -->
+    <color name="chart_cat_1">#2A78D6</color>
+    <color name="chart_cat_2">#EB6834</color>
+    <color name="chart_cat_3">#6250D6</color>
+    <color name="chart_cat_4">#EDA100</color>
+    <color name="chart_cat_5">#E87BA4</color>
+    <color name="chart_cat_6">#64748B</color>
+
+    <!-- Información neutra (aviso de modo demo): azul, sin significado de dinero -->
+    <color name="info">#1E40AF</color>
+    <color name="info_container">#DBEAFE</color>
 </resources>

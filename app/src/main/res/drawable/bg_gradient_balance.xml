@@ -4,5 +4,5 @@
         android:startColor="@color/brand_primary"
         android:endColor="@color/green_dark"
         android:angle="135"/>
-    <corners android:radius="20dp"/>
+    <corners android:radius="@dimen/radius_md"/>
 </shape>

@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_base">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/screen_padding"
+            android:paddingBottom="@dimen/space_lg">
+
+            <!-- Encabezado: saludo + notificaciones -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvSaludo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:text="¡Hola!"
+                        android:textAppearance="@style/TextAppearance.MiPlata.Title"/>
+
+                    <TextView
+                        android:id="@+id/tvMes"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"
+                        tools:text="Octubre 2026"/>
+
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btnNotificaciones"
+                    style="@style/Widget.MiPlata.IconButton"
+                    android:src="@drawable/ic_notification"
+                    android:contentDescription="Pagos pendientes"
+                    app:tint="@color/ink_primary"/>
+
+                <ImageButton
+                    android:id="@+id/btnCerrarSesion"
+                    style="@style/Widget.MiPlata.IconButton"
+                    android:src="@drawable/ic_logout"
+                    android:contentDescription="Cerrar sesión"
+                    app:tint="@color/ink_primary"/>
+
+            </LinearLayout>
+
+            <!-- Aviso de modo demo (solo visible mientras el usuario está en demo) -->
+            <include
+                layout="@layout/banner_demo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:layout_marginHorizontal="0dp"/>
+
+            <!-- Tarjeta de balance -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:orientation="vertical"
+                android:background="@drawable/bg_gradient_balance"
+                android:padding="@dimen/space_md">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Balance total"
+                        android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"
+                        android:textColor="@color/white"/>
+
+                    <ImageButton
+                        android:id="@+id/btnOcultarBalance"
+                        style="@style/Widget.MiPlata.IconButton"
+                        android:src="@drawable/ic_visibility"
+                        android:contentDescription="Ocultar balance"
+                        app:tint="@color/white"/>
+
+                </LinearLayout>
+
+                <!-- autoSize: el monto se reduce solo si no cabe en pantallas pequeñas -->
+                <TextView
+                    android:id="@+id/tvBalance"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.MiPlata.Display"
+                    android:textColor="@color/white"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMinTextSize="@dimen/text_title"
+                    android:autoSizeMaxTextSize="@dimen/text_display"/>
+
+            </LinearLayout>
+
+            <!-- Ingresos (verde) / Gastos (rojo) del mes -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    style="@style/Widget.MiPlata.Card"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="@dimen/space_xs"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="12dp"
+                    android:contentDescription="Ingresos del mes">
+
+                    <ImageView
+                        style="@style/Widget.MiPlata.CategoryIcon"
+                        android:backgroundTint="@color/income_container"
+                        android:src="@drawable/ic_trending_up"
+                        android:importantForAccessibility="no"
+                        app:tint="@color/income"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/space_sm"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:maxLines="1"
+                            android:text="Ingresos"
+                            android:textAppearance="@style/TextAppearance.MiPlata.Caption"/>
+
+                        <TextView
+                            android:id="@+id/tvIngresos"
+                            android:layout_width="match_parent"
+                            android:layout_height="24dp"
+                            android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.MiPlata.Amount"
+                            android:textColor="@color/income"
+                            android:autoSizeTextType="uniform"
+                            android:autoSizeMinTextSize="@dimen/text_caption"
+                            android:autoSizeMaxTextSize="@dimen/text_body"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/Widget.MiPlata.Card"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/space_xs"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="12dp"
+                    android:contentDescription="Gastos del mes">
+
+                    <ImageView
+                        style="@style/Widget.MiPlata.CategoryIcon"
+                        android:backgroundTint="@color/expense_container"
+                        android:src="@drawable/ic_trending_down"
+                        android:importantForAccessibility="no"
+                        app:tint="@color/expense"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/space_sm"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:maxLines="1"
+                            android:text="Gastos"
+                            android:textAppearance="@style/TextAppearance.MiPlata.Caption"/>
+
+                        <TextView
+                            android:id="@+id/tvGastos"
+                            android:layout_width="match_parent"
+                            android:layout_height="24dp"
+                            android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.MiPlata.Amount"
+                            android:textColor="@color/expense"
+                            android:autoSizeTextType="uniform"
+                            android:autoSizeMinTextSize="@dimen/text_caption"
+                            android:autoSizeMaxTextSize="@dimen/text_body"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Gastos de la semana -->
+            <LinearLayout
+                style="@style/Widget.MiPlata.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Gastos de la semana"
+                    android:textAppearance="@style/TextAppearance.MiPlata.Subtitle"/>
+
+                <!-- Total de la semana y comparación con la anterior (lo llena InicioFragment) -->
+                <TextView
+                    android:id="@+id/tvTotalSemana"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:textAppearance="@style/TextAppearance.MiPlata.Amount"
+                    android:textColor="@color/expense"
+                    tools:text="$ 60.320"/>
+
+                <TextView
+                    android:id="@+id/tvComparacionSemana"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"
+                    tools:text="12% menos que la semana pasada"/>
+
+                <com.github.mikephil.charting.charts.BarChart
+                    android:id="@+id/weeklyBarChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    android:layout_marginTop="@dimen/space_sm"/>
+
+            </LinearLayout>
+
+            <!-- Movimientos recientes -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Recientes"
+                    android:textAppearance="@style/TextAppearance.MiPlata.Subtitle"/>
+
+                <ImageButton
+                    android:id="@+id/btnVerTodos"
+                    style="@style/Widget.MiPlata.IconButton"
+                    android:src="@drawable/ic_arrow_forward"
+                    android:contentDescription="Ver todos los movimientos"
+                    app:tint="@color/brand_primary"/>
+
+            </LinearLayout>
+
+            <!-- Los 3 movimientos más recientes (los llena InicioFragment) -->
+            <LinearLayout
+                android:id="@+id/contenedorRecientes"
+                style="@style/Widget.MiPlata.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="0dp"
+                android:paddingVertical="@dimen/space_sm"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</RelativeLayout>

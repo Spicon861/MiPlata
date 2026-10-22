@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_base">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/space_lg">
+
+            <!-- Encabezado -->
+            <LinearLayout style="@style/Widget.MiPlata.Header">
+
+                <TextView
+                    style="@style/Widget.MiPlata.HeaderTitle"
+                    android:text="Pagos"/>
+
+                <ImageButton
+                    android:id="@+id/btnNuevoRecordatorio"
+                    style="@style/Widget.MiPlata.IconButton"
+                    android:src="@drawable/ic_add"
+                    android:contentDescription="Nuevo recordatorio"
+                    app:tint="@color/brand_text"/>
+
+            </LinearLayout>
+
+            <include layout="@layout/banner_demo"/>
+
+            <!-- Sin recordatorios todavía (fuera de la demo) -->
+            <FrameLayout
+                android:id="@+id/vacioPagos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"/>
+
+            <LinearLayout
+                android:id="@+id/contenidoPagos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/screen_padding">
+
+                <!-- Resumen del mes -->
+                <LinearLayout
+                    style="@style/Widget.MiPlata.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/tvResumenTitulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"
+                        tools:text="Por pagar en octubre"/>
+
+                    <TextView
+                        android:id="@+id/tvTotalPorPagar"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.MiPlata.Display"
+                        tools:text="$ 1.290.000"/>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_sm"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_priority_high"
+                            android:importantForAccessibility="no"
+                            app:tint="@color/warning"/>
+
+                        <TextView
+                            android:id="@+id/tvUrgentes"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_xs"
+                            android:textAppearance="@style/TextAppearance.MiPlata.Label"
+                            android:textColor="@color/warning"
+                            tools:text="2 vencen esta semana"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- Por vencer (ámbar) -->
+                <TextView
+                    style="@style/Widget.MiPlata.SectionTitle"
+                    android:text="Por vencer"/>
+
+                <LinearLayout
+                    android:id="@+id/vencenProntoContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"/>
+
+                <!-- Programados -->
+                <TextView
+                    style="@style/Widget.MiPlata.SectionTitle"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:text="Próximos"/>
+
+                <LinearLayout
+                    android:id="@+id/proximasSemanasContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"/>
+
+                <!-- Pagados (desplegable) -->
+                <LinearLayout
+                    android:id="@+id/toggleHistorial"
+                    style="@style/Widget.MiPlata.ListItem"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_sm"
+                        android:layout_height="@dimen/icon_sm"
+                        android:src="@drawable/ic_task_alt"
+                        android:importantForAccessibility="no"
+                        app:tint="@color/income"/>
+
+                    <TextView
+                        android:id="@+id/tvPagadosTitulo"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/space_md"
+                        android:textAppearance="@style/TextAppearance.MiPlata.Subtitle"
+                        tools:text="Pagados (1)"/>
+
+                    <ImageView
+                        android:id="@+id/accordionIcon"
+                        android:layout_width="@dimen/icon_sm"
+                        android:layout_height="@dimen/icon_sm"
+                        android:src="@drawable/ic_expand_more"
+                        android:importantForAccessibility="no"
+                        app:tint="@color/ink_secondary"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/historialContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</RelativeLayout>

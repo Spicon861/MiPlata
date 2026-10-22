@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso de modo demo. Se incluye arriba en las pantallas principales y
+     Demo.configurarAviso() lo muestra solo mientras el usuario está en demo.
+     Va en azul (información), no en verde/rojo, que son para el dinero. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/bannerDemo"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/screen_padding"
+    android:layout_marginBottom="@dimen/space_md"
+    android:background="@drawable/bg_card_white"
+    android:backgroundTint="@color/info_container"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/space_md"
+    android:paddingTop="@dimen/space_md"
+    android:paddingBottom="@dimen/space_xs"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="@dimen/icon_sm"
+            android:layout_height="@dimen/icon_sm"
+            android:src="@drawable/ic_visibility"
+            android:importantForAccessibility="no"
+            app:tint="@color/info"/>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Estás en modo demo"
+                android:textAppearance="@style/TextAppearance.MiPlata.Label"
+                android:textColor="@color/info"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Son datos de ejemplo para que conozcas la app. No se guardan en tu cuenta."
+                android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"
+                android:textColor="@color/ink_primary"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/btnSalirDemo"
+        style="@style/Widget.MiPlata.Link"
+        android:layout_gravity="end"
+        android:layout_marginEnd="-8dp"
+        android:text="Empezar con mis datos"
+        android:textColor="@color/info"/>
+
+</LinearLayout>

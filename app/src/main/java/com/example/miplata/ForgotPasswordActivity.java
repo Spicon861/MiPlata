@@ -10,11 +10,14 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.FirebaseNetworkException;
+import com.google.firebase.FirebaseTooManyRequestsException;
+
 public class ForgotPasswordActivity extends AppCompatActivity {
 
     private EditText etRecoveryEmail;
     private LinearLayout btnSendRecovery;
-    private TextView tvBackToLogin;
+    private TextView tvBtnEnviar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,22 +26,44 @@ public class ForgotPasswordActivity extends AppCompatActivity {
 
         etRecoveryEmail = findViewById(R.id.etRecoveryEmail);
         btnSendRecovery = findViewById(R.id.btnSendRecovery);
-        tvBackToLogin = findViewById(R.id.tvBackToLogin);
+        tvBtnEnviar = findViewById(R.id.tvBtnEnviar);
 
-        btnSendRecovery.setOnClickListener(v -> {
-            String email = etRecoveryEmail.getText().toString().trim();
+        btnSendRecovery.setOnClickListener(v -> enviarEnlace());
+        findViewById(R.id.tvBackToLogin).setOnClickListener(v -> finish());
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+    }
 
-            if (TextUtils.isEmpty(email) || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                etRecoveryEmail.setError("Ingresa un correo válido");
-                etRecoveryEmail.requestFocus();
-                return;
-            }
+    private void enviarEnlace() {
+        String email = etRecoveryEmail.getText().toString().trim();
 
-            // TODO: aquí luego conectamos el envío real del correo (backend / Firebase / etc.)
-            Toast.makeText(this, "Si el correo existe, te enviamos un enlace.", Toast.LENGTH_SHORT).show();
-            finish();
-        });
+        if (TextUtils.isEmpty(email) || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            etRecoveryEmail.setError("Ingresa un correo válido");
+            etRecoveryEmail.requestFocus();
+            return;
+        }
 
-        tvBackToLogin.setOnClickListener(v -> finish());
+        setCargando(true);
+        Sesion.auth().sendPasswordResetEmail(email)
+                .addOnCompleteListener(this, tarea -> {
+                    Exception e = tarea.getException();
+                    // Solo mostramos error si es de conexión o de abuso. Para cualquier otro
+                    // caso damos el mismo mensaje, así nadie puede averiguar qué correos
+                    // tienen cuenta en MiPlata.
+                    if (e instanceof FirebaseNetworkException || e instanceof FirebaseTooManyRequestsException) {
+                        setCargando(false);
+                        Toast.makeText(this, Sesion.mensajeError(e), Toast.LENGTH_LONG).show();
+                        return;
+                    }
+                    Toast.makeText(this,
+                            "Si el correo está registrado, te llegará un enlace para cambiar la contraseña.",
+                            Toast.LENGTH_LONG).show();
+                    finish();
+                });
+    }
+
+    private void setCargando(boolean cargando) {
+        btnSendRecovery.setEnabled(!cargando);
+        btnSendRecovery.setAlpha(cargando ? 0.6f : 1f);
+        tvBtnEnviar.setText(cargando ? "Enviando…" : "Enviar enlace");
     }
 }

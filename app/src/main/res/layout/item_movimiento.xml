@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila de un movimiento: ícono de categoría + nombre/detalle + monto.
+     La usan Historial y Análisis. El color del monto lo pone el Java
+     (verde ingreso / rojo gasto). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.MiPlata.ListItem"
+    android:paddingHorizontal="@dimen/space_md"
+    android:background="?attr/selectableItemBackground">
+
+    <ImageView
+        android:id="@+id/ivIcono"
+        style="@style/Widget.MiPlata.CategoryIcon"
+        android:backgroundTint="@color/neutral_container"
+        android:importantForAccessibility="no"
+        app:tint="@color/neutral_icon"
+        tools:src="@drawable/ic_shopping_cart"/>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginHorizontal="@dimen/space_md"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvNombre"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textAppearance="@style/TextAppearance.MiPlata.Body"
+            tools:text="Carulla Express"/>
+
+        <TextView
+            android:id="@+id/tvDetalle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"
+            tools:text="Tarjeta débito · 11:42"/>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvMonto"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.MiPlata.Amount"
+        android:textColor="@color/expense"
+        tools:text="-$ 185.000"/>
+
+</LinearLayout>

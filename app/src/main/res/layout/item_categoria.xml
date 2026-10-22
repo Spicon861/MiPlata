@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Una tarjeta de categoría. NuevaTransaccionActivity la infla para cada categoría. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.MiPlata.CategoryCard"
+    tools:layout_width="110dp">
+
+    <ImageView
+        android:id="@+id/ivIcono"
+        style="@style/Widget.MiPlata.CategoryIcon"
+        android:importantForAccessibility="no"
+        android:backgroundTint="@color/surface_container"
+        app:tint="@color/ink_secondary"
+        tools:src="@drawable/ic_restaurant"/>
+
+    <TextView
+        android:id="@+id/tvNombre"
+        style="@style/Widget.MiPlata.CategoryLabel"
+        tools:text="Alimentación"/>
+
+</LinearLayout>

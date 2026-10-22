@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Un grupo de la lista: título (ej. "Hoy") + tarjeta con sus filas -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tvTituloGrupo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_lg"
+        android:layout_marginBottom="@dimen/space_sm"
+        android:textAppearance="@style/TextAppearance.MiPlata.Label"
+        tools:text="Hoy"/>
+
+    <LinearLayout
+        android:id="@+id/contenedorFilas"
+        style="@style/Widget.MiPlata.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="0dp"
+        android:paddingVertical="@dimen/space_sm"/>
+
+</LinearLayout>

@@ -2,7 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Para guardar dónde ocurrió cada gasto o ingreso -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
     <application
+        android:name=".MiPlataApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -11,6 +16,11 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MiPlata">
+
+        <!-- Clave de Google Maps (viene de local.properties, ver app/build.gradle.kts) -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}" />
 
         <activity
             android:name=".MainActivity"
@@ -24,9 +34,9 @@
 
         </activity>
 
-
+        <!-- Pantalla principal: barra inferior fija + secciones (Fragments) -->
         <activity
-            android:name=".HomeActivity"
+            android:name=".PrincipalActivity"
             android:exported="false"
             android:theme="@style/Theme.MiPlata" />
 
@@ -41,15 +51,6 @@
             android:theme="@style/Theme.MiPlata" />
         <activity
             android:name=".NuevaTransaccionActivity"
-            android:exported="false" />
-        <activity
-            android:name=".HistorialActivity"
-            android:exported="false" />
-        <activity
-            android:name=".RecordatoriosActivity"
-            android:exported="false" />
-        <activity
-            android:name=".AnalisisActivity"
             android:exported="false" />
     </application>
 

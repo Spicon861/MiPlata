@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ===== Tipografía (usar con android:textAppearance) ===== -->
+
+    <!-- Montos grandes: balance principal -->
+    <style name="TextAppearance.MiPlata.Display" parent="">
+        <item name="android:textSize">@dimen/text_display</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink_primary</item>
+    </style>
+
+    <!-- Título de pantalla / saludo -->
+    <style name="TextAppearance.MiPlata.Title" parent="">
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink_primary</item>
+    </style>
+
+    <!-- Título de sección o tarjeta -->
+    <style name="TextAppearance.MiPlata.Subtitle" parent="">
+        <item name="android:textSize">@dimen/text_subtitle</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink_primary</item>
+    </style>
+
+    <!-- Texto principal: nombres de movimientos, campos -->
+    <style name="TextAppearance.MiPlata.Body" parent="">
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textColor">@color/ink_primary</item>
+    </style>
+
+    <!-- Montos dentro de listas -->
+    <style name="TextAppearance.MiPlata.Amount" parent="TextAppearance.MiPlata.Body">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Texto secundario: fechas, descripciones -->
+    <style name="TextAppearance.MiPlata.BodySmall" parent="">
+        <item name="android:textSize">@dimen/text_body_small</item>
+        <item name="android:textColor">@color/ink_secondary</item>
+    </style>
+
+    <!-- Lo más pequeño permitido: etiquetas cortas -->
+    <style name="TextAppearance.MiPlata.Caption" parent="">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textColor">@color/ink_secondary</item>
+    </style>
+
+    <!-- Etiqueta de formulario o de grupo ("Correo electrónico", "Hoy") -->
+    <style name="TextAppearance.MiPlata.Label" parent="TextAppearance.MiPlata.BodySmall">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Texto de botones -->
+    <style name="TextAppearance.MiPlata.Button" parent="">
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <!-- ===== Componentes (usar con style=) ===== -->
+
+    <!-- Encabezado de pantalla: título a la izquierda, íconos de acción a la derecha -->
+    <style name="Widget.MiPlata.Header" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">@dimen/screen_padding</item>
+        <item name="android:paddingEnd">@dimen/space_xs</item>
+    </style>
+
+    <style name="Widget.MiPlata.HeaderTitle" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textAppearance">@style/TextAppearance.MiPlata.Title</item>
+    </style>
+
+    <!-- Título de una sección dentro de la pantalla -->
+    <style name="Widget.MiPlata.SectionTitle" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_lg</item>
+        <item name="android:layout_marginBottom">@dimen/space_sm</item>
+        <item name="android:textAppearance">@style/TextAppearance.MiPlata.Subtitle</item>
+    </style>
+
+    <!-- Campo de formulario: contenedor + ícono + EditText -->
+    <style name="Widget.MiPlata.InputField" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">@drawable/bg_input_field</item>
+        <item name="android:paddingHorizontal">@dimen/space_md</item>
+    </style>
+
+    <style name="Widget.MiPlata.InputIcon" parent="">
+        <item name="android:layout_width">@dimen/icon_sm</item>
+        <item name="android:layout_height">@dimen/icon_sm</item>
+        <item name="android:layout_marginEnd">12dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="tint">@color/ink_muted</item>
+    </style>
+
+    <style name="Widget.MiPlata.EditText" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@null</item>
+        <item name="android:textAppearance">@style/TextAppearance.MiPlata.Body</item>
+        <item name="android:textColorHint">@color/ink_muted</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="Widget.MiPlata.InputLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_md</item>
+        <item name="android:layout_marginBottom">@dimen/space_sm</item>
+        <item name="android:textAppearance">@style/TextAppearance.MiPlata.Label</item>
+    </style>
+
+    <!-- Botón principal verde (contenedor; dentro va un TextView ButtonText) -->
+    <style name="Widget.MiPlata.Button.Primary" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_button_primary</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- Botón secundario gris -->
+    <style name="Widget.MiPlata.Button.Secondary" parent="Widget.MiPlata.Button.Primary">
+        <item name="android:background">@drawable/bg_pill_gray</item>
+    </style>
+
+    <!-- Botón compacto dentro de una tarjeta ("Pagar") -->
+    <style name="Widget.MiPlata.Button.Small" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingHorizontal">@dimen/space_md</item>
+        <item name="android:background">@drawable/bg_chip_primary</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:textAppearance">@style/TextAppearance.MiPlata.Label</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Widget.MiPlata.ButtonText" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">@style/TextAppearance.MiPlata.Button</item>
+    </style>
+
+    <!-- Enlace de texto con área táctil de 48dp -->
+    <style name="Widget.MiPlata.Link" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingHorizontal">@dimen/space_sm</item>
+        <item name="android:textAppearance">@style/TextAppearance.MiPlata.Label</item>
+        <item name="android:textColor">@color/brand_text</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- Chip de filtro (se marca con setSelected(true)) -->
+    <style name="Widget.MiPlata.Chip" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_marginEnd">@dimen/space_sm</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingHorizontal">@dimen/space_md</item>
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:textAppearance">@style/TextAppearance.MiPlata.Label</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- Barra de progreso (presupuesto, metas). El color lo da progressTint -->
+    <style name="Widget.MiPlata.Progress" parent="Widget.AppCompat.ProgressBar.Horizontal">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">8dp</item>
+        <item name="android:layout_marginTop">@dimen/space_sm</item>
+        <item name="android:max">100</item>
+        <item name="android:progressBackgroundTint">@color/surface_container_high</item>
+    </style>
+
+    <!-- Insignia de estado pequeña ("Pagado", "Por vencer") -->
+    <style name="Widget.MiPlata.Badge" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingHorizontal">@dimen/space_sm</item>
+        <item name="android:paddingVertical">2dp</item>
+        <item name="android:background">@drawable/bg_badge_green</item>
+        <item name="android:textAppearance">@style/TextAppearance.MiPlata.Caption</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Tarjeta blanca estándar. Se usa paddingHorizontal/Vertical (no padding)
+         para que cada tarjeta pueda cambiar uno de los dos sin perder el otro. -->
+    <style name="Widget.MiPlata.Card" parent="">
+        <item name="android:background">@drawable/bg_card_white</item>
+        <item name="android:paddingHorizontal">@dimen/space_md</item>
+        <item name="android:paddingVertical">@dimen/space_md</item>
+        <item name="android:elevation">2dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <!-- Fila de una lista: ícono + textos + monto -->
+    <style name="Widget.MiPlata.ListItem" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/list_item_min_height</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingVertical">@dimen/space_sm</item>
+    </style>
+
+    <!-- Ícono de categoría dentro de un círculo de color -->
+    <style name="Widget.MiPlata.CategoryIcon" parent="">
+        <item name="android:layout_width">@dimen/icon_category</item>
+        <item name="android:layout_height">@dimen/icon_category</item>
+        <item name="android:background">@drawable/bg_circle</item>
+        <item name="android:padding">@dimen/icon_category_padding</item>
+    </style>
+
+    <!-- Tarjeta de categoría dentro de un GridLayout de 3 columnas -->
+    <style name="Widget.MiPlata.CategoryCard" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_columnWeight">1</item>
+        <item name="android:layout_gravity">fill</item>
+        <item name="android:layout_margin">@dimen/space_xs</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingHorizontal">@dimen/space_xs</item>
+        <item name="android:paddingVertical">@dimen/space_md</item>
+        <item name="android:background">@drawable/bg_card_white</item>
+    </style>
+
+    <!-- Nombre de la categoría: siempre 2 líneas para que las tarjetas midan igual -->
+    <style name="Widget.MiPlata.CategoryLabel" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_sm</item>
+        <item name="android:gravity">center</item>
+        <item name="android:lines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textAppearance">@style/TextAppearance.MiPlata.BodySmall</item>
+        <item name="android:textColor">@color/ink_primary</item>
+    </style>
+
+    <!-- Botón de solo ícono con área táctil de 48dp -->
+    <style name="Widget.MiPlata.IconButton" parent="">
+        <item name="android:layout_width">@dimen/touch_target</item>
+        <item name="android:layout_height">@dimen/touch_target</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+    <!-- Barra inferior: solo íconos, etiqueta visible en la pestaña activa -->
+    <style name="Widget.MiPlata.BottomNav" parent="Widget.MaterialComponents.BottomNavigationView">
+        <item name="labelVisibilityMode">selected</item>
+        <item name="android:background">@color/white</item>
+        <item name="itemIconTint">@color/bottom_nav_colors</item>
+        <item name="itemTextColor">@color/bottom_nav_colors</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.MiPlata.Caption</item>
+        <item name="elevation">8dp</item>
+    </style>
+</resources>

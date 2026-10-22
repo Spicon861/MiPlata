@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chip de filtro: verde de marca cuando está seleccionado, gris si no -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true" android:drawable="@drawable/bg_chip_primary"/>
+    <item android:drawable="@drawable/bg_pill_gray"/>
+</selector>

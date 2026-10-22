@@ -8,9 +8,11 @@
         android:id="@+id/nav_historial"
         android:icon="@drawable/ic_receipt"
         android:title="Historial" />
+    <!-- Espacio vacío: aquí va encima el botón "+" verde (btnAgregar en activity_principal) -->
     <item
         android:id="@+id/nav_add"
-        android:icon="@drawable/ic_add"
+        android:enabled="false"
+        android:icon="@android:color/transparent"
         android:title="" />
     <item
         android:id="@+id/nav_analisis"
@@ -18,6 +20,6 @@
         android:title="Análisis" />
     <item
         android:id="@+id/nav_recordatorios"
-        android:icon="@drawable/ic_notification"
-        android:title="Recordatorios" />
+        android:icon="@drawable/ic_calendar_today"
+        android:title="Pagos" />
 </menu>

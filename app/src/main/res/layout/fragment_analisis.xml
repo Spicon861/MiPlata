@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_base">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/space_lg">
+
+            <!-- Encabezado -->
+            <LinearLayout style="@style/Widget.MiPlata.Header">
+
+                <TextView
+                    style="@style/Widget.MiPlata.HeaderTitle"
+                    android:text="Análisis"/>
+
+                <ImageButton
+                    android:id="@+id/btnExportar"
+                    style="@style/Widget.MiPlata.IconButton"
+                    android:src="@drawable/ic_download"
+                    android:contentDescription="Exportar"
+                    app:tint="@color/ink_primary"/>
+
+            </LinearLayout>
+
+            <include layout="@layout/banner_demo"/>
+
+            <!-- Periodo -->
+            <LinearLayout
+                android:id="@+id/periodTabsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/screen_padding"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/screen_padding">
+
+                <!-- Gastos por categoría -->
+                <LinearLayout
+                    android:id="@+id/cardCategorias"
+                    style="@style/Widget.MiPlata.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Gastos por categoría"
+                        android:textAppearance="@style/TextAppearance.MiPlata.Subtitle"/>
+
+                    <TextView
+                        android:id="@+id/tvSinGastos"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="@dimen/space_lg"
+                        android:gravity="center"
+                        android:text="No hay gastos en este periodo"
+                        android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"
+                        android:visibility="gone"/>
+
+                    <com.github.mikephil.charting.charts.PieChart
+                        android:id="@+id/donutChart"
+                        android:layout_width="match_parent"
+                        android:layout_height="220dp"
+                        android:layout_marginTop="@dimen/space_sm"/>
+
+                    <LinearLayout
+                        android:id="@+id/legendContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_sm"
+                        android:orientation="vertical"/>
+
+                </LinearLayout>
+
+                <!-- Presupuesto: verde = vas bien, ámbar = cerca del límite, rojo = pasado.
+                     Por ahora solo se muestra en la demo (aún no se puede configurar). -->
+                <LinearLayout
+                    android:id="@+id/cardPresupuesto"
+                    style="@style/Widget.MiPlata.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Presupuesto del mes"
+                            android:textAppearance="@style/TextAppearance.MiPlata.Subtitle"/>
+
+                        <TextView
+                            android:id="@+id/tvEstadoPresupuesto"
+                            style="@style/Widget.MiPlata.Badge"
+                            tools:text="✓ Vas bien"/>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvPresupuesto"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_sm"
+                        android:textAppearance="@style/TextAppearance.MiPlata.Body"
+                        tools:text="$ 1.450.200 de $ 2.000.000"/>
+
+                    <ProgressBar
+                        android:id="@+id/pbPresupuesto"
+                        style="@style/Widget.MiPlata.Progress"
+                        tools:progress="72"/>
+
+                    <TextView
+                        android:id="@+id/tvPresupuestoRestante"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_sm"
+                        android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"
+                        tools:text="Quedan $ 549.800 · 10 días"/>
+
+                </LinearLayout>
+
+                <!-- Meta de ahorro. Por ahora solo se muestra en la demo. -->
+                <LinearLayout
+                    android:id="@+id/cardMeta"
+                    style="@style/Widget.MiPlata.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            style="@style/Widget.MiPlata.CategoryIcon"
+                            android:backgroundTint="@color/neutral_container"
+                            android:src="@drawable/ic_beach"
+                            android:importantForAccessibility="no"
+                            app:tint="@color/neutral_icon"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginHorizontal="@dimen/space_md"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Vacaciones Tokio"
+                                android:textAppearance="@style/TextAppearance.MiPlata.Body"
+                                android:textStyle="bold"/>
+
+                            <TextView
+                                android:id="@+id/tvMeta"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"
+                                tools:text="$ 2.040.000 de $ 3.000.000"/>
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvMetaPorcentaje"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.MiPlata.Amount"
+                            android:textColor="@color/income"
+                            tools:text="68%"/>
+
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/pbMeta"
+                        style="@style/Widget.MiPlata.Progress"
+                        android:layout_marginTop="@dimen/space_md"
+                        android:progressTint="@color/income"
+                        tools:progress="68"/>
+
+                </LinearLayout>
+
+                <!-- Movimientos -->
+                <TextView
+                    style="@style/Widget.MiPlata.SectionTitle"
+                    android:text="Movimientos del periodo"/>
+
+                <LinearLayout
+                    android:id="@+id/ledgerContainer"
+                    style="@style/Widget.MiPlata.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="0dp"
+                    android:paddingVertical="@dimen/space_sm"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</RelativeLayout>

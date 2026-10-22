@@ -1,234 +1,166 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/surface_base"
-    android:fillViewport="true">
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
+    <!-- Encabezado: volver -->
     <LinearLayout
+        style="@style/Widget.MiPlata.Header"
+        android:paddingStart="@dimen/space_xs">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            style="@style/Widget.MiPlata.IconButton"
+            android:src="@drawable/ic_arrow_back"
+            android:contentDescription="Volver"
+            app:tint="@color/ink_primary"/>
+
+    </LinearLayout>
+
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp">
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="40dp"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Crear cuenta"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:textColor="@color/ink_primary"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="24dp"
-            android:text="Regístrate para empezar a usar MiPlata"
-            android:textSize="12sp"
-            android:textColor="@color/ink_secondary"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Nombre completo"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:textColor="@color/ink_secondary"
-            android:layout_marginBottom="6dp"/>
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:background="@drawable/bg_input_field"
-            android:paddingHorizontal="14dp">
-
-            <EditText
-                android:id="@+id/etName"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="Tu nombre completo"
-                android:inputType="textPersonName"
-                android:textSize="14sp"
-                android:textColor="@color/ink_primary"
-                android:textColorHint="@color/ink_muted"
-                android:background="@null"/>
-        </LinearLayout>
-
-        <View android:layout_width="match_parent" android:layout_height="16dp"/>
-
-        <TextView
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Correo electrónico"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:textColor="@color/ink_secondary"
-            android:layout_marginBottom="6dp"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:background="@drawable/bg_input_field"
-            android:paddingHorizontal="14dp">
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@drawable/ic_mail"
-                app:tint="@color/ink_muted"
-                android:layout_marginEnd="10dp"/>
-
-            <EditText
-                android:id="@+id/etRegisterEmail"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="nombre@ejemplo.com"
-                android:inputType="textEmailAddress"
-                android:textSize="14sp"
-                android:textColor="@color/ink_primary"
-                android:textColorHint="@color/ink_muted"
-                android:background="@null"/>
-        </LinearLayout>
-
-        <View android:layout_width="match_parent" android:layout_height="16dp"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Contraseña"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:textColor="@color/ink_secondary"
-            android:layout_marginBottom="6dp"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:background="@drawable/bg_input_field"
-            android:paddingHorizontal="14dp">
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@drawable/ic_lock"
-                app:tint="@color/ink_muted"
-                android:layout_marginEnd="10dp"/>
-
-            <EditText
-                android:id="@+id/etRegisterPassword"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="••••••••••••"
-                android:inputType="textPassword"
-                android:textSize="14sp"
-                android:textColor="@color/ink_primary"
-                android:textColorHint="@color/ink_muted"
-                android:background="@null"/>
-        </LinearLayout>
-
-        <View android:layout_width="match_parent" android:layout_height="16dp"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Confirmar contraseña"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:textColor="@color/ink_secondary"
-            android:layout_marginBottom="6dp"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:background="@drawable/bg_input_field"
-            android:paddingHorizontal="14dp">
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@drawable/ic_lock"
-                app:tint="@color/ink_muted"
-                android:layout_marginEnd="10dp"/>
-
-            <EditText
-                android:id="@+id/etConfirmPassword"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="••••••••••••"
-                android:inputType="textPassword"
-                android:textSize="14sp"
-                android:textColor="@color/ink_primary"
-                android:textColorHint="@color/ink_muted"
-                android:background="@null"/>
-        </LinearLayout>
-
-        <View android:layout_width="match_parent" android:layout_height="24dp"/>
-
-        <LinearLayout
-            android:id="@+id/btnCreateAccount"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:orientation="horizontal"
-            android:gravity="center"
-            android:background="@drawable/bg_button_primary"
-            android:clickable="true"
-            android:focusable="true">
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/space_lg"
+            android:paddingBottom="@dimen/space_xl">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Crear cuenta"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:textColor="#FFFFFF"
-                android:layout_marginEnd="6dp"/>
+                android:textAppearance="@style/TextAppearance.MiPlata.Title"/>
 
-            <ImageView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
-                android:src="@drawable/ic_arrow_forward"
-                app:tint="#FFFFFF"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_sm"
+                android:text="Empieza a organizar tu plata"
+                android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"/>
+
+            <!-- Nombre -->
+            <TextView
+                style="@style/Widget.MiPlata.InputLabel"
+                android:text="Nombre"/>
+
+            <LinearLayout style="@style/Widget.MiPlata.InputField">
+
+                <ImageView
+                    style="@style/Widget.MiPlata.InputIcon"
+                    android:src="@drawable/ic_person"/>
+
+                <EditText
+                    android:id="@+id/etName"
+                    style="@style/Widget.MiPlata.EditText"
+                    android:autofillHints="name"
+                    android:hint="Tu nombre"
+                    android:inputType="textPersonName|textCapWords"/>
+
+            </LinearLayout>
+
+            <!-- Correo -->
+            <TextView
+                style="@style/Widget.MiPlata.InputLabel"
+                android:text="Correo electrónico"/>
+
+            <LinearLayout style="@style/Widget.MiPlata.InputField">
+
+                <ImageView
+                    style="@style/Widget.MiPlata.InputIcon"
+                    android:src="@drawable/ic_mail"/>
+
+                <EditText
+                    android:id="@+id/etRegisterEmail"
+                    style="@style/Widget.MiPlata.EditText"
+                    android:autofillHints="emailAddress"
+                    android:hint="nombre@ejemplo.com"
+                    android:inputType="textEmailAddress"/>
+
+            </LinearLayout>
+
+            <!-- Contraseña -->
+            <TextView
+                style="@style/Widget.MiPlata.InputLabel"
+                android:text="Contraseña"/>
+
+            <LinearLayout style="@style/Widget.MiPlata.InputField">
+
+                <ImageView
+                    style="@style/Widget.MiPlata.InputIcon"
+                    android:src="@drawable/ic_lock"/>
+
+                <EditText
+                    android:id="@+id/etRegisterPassword"
+                    style="@style/Widget.MiPlata.EditText"
+                    android:autofillHints="newPassword"
+                    android:hint="Mínimo 6 caracteres"
+                    android:inputType="textPassword"/>
+
+            </LinearLayout>
+
+            <!-- Confirmar -->
+            <TextView
+                style="@style/Widget.MiPlata.InputLabel"
+                android:text="Confirmar contraseña"/>
+
+            <LinearLayout style="@style/Widget.MiPlata.InputField">
+
+                <ImageView
+                    style="@style/Widget.MiPlata.InputIcon"
+                    android:src="@drawable/ic_lock"/>
+
+                <EditText
+                    android:id="@+id/etConfirmPassword"
+                    style="@style/Widget.MiPlata.EditText"
+                    android:autofillHints="newPassword"
+                    android:hint="Repite la contraseña"
+                    android:inputType="textPassword"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnCreateAccount"
+                style="@style/Widget.MiPlata.Button.Primary"
+                android:layout_marginTop="@dimen/space_lg">
+
+                <TextView
+                    android:id="@+id/tvBtnCrear"
+                    style="@style/Widget.MiPlata.ButtonText"
+                    android:text="Crear cuenta"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/space_lg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="¿Ya tienes cuenta?"
+                    android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"/>
+
+                <TextView
+                    android:id="@+id/tvGoToLogin"
+                    style="@style/Widget.MiPlata.Link"
+                    android:text="Inicia sesión"/>
+
+            </LinearLayout>
+
         </LinearLayout>
 
-        <View android:layout_width="match_parent" android:layout_height="24dp"/>
+    </ScrollView>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="¿Ya tienes una cuenta?"
-            android:textSize="12sp"
-            android:textColor="@color/ink_secondary"/>
-
-        <TextView
-            android:id="@+id/tvGoToLogin"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:gravity="center"
-            android:text="Inicia sesión"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:textColor="@color/brand_primary"
-            android:clickable="true"/>
-
-    </LinearLayout>
-</ScrollView>
+</LinearLayout>

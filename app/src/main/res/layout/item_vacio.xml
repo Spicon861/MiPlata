@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estado vacío: se muestra cuando todavía no hay datos que listar.
+     Navegacion.crearVacio() le pone el ícono y los textos. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/space_lg"
+    android:paddingVertical="@dimen/space_lg">
+
+    <ImageView
+        android:id="@+id/ivVacio"
+        style="@style/Widget.MiPlata.CategoryIcon"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:padding="14dp"
+        android:backgroundTint="@color/neutral_container"
+        android:importantForAccessibility="no"
+        app:tint="@color/neutral_icon"
+        tools:src="@drawable/ic_receipt_long"/>
+
+    <TextView
+        android:id="@+id/tvVacioTitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_md"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.MiPlata.Body"
+        android:textStyle="bold"
+        tools:text="Aún no tienes movimientos"/>
+
+    <TextView
+        android:id="@+id/tvVacioTexto"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_xs"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"
+        tools:text="Toca + para registrar el primero."/>
+
+</LinearLayout>

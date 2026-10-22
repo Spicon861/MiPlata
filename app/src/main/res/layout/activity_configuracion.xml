@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Configuración: se abre con el engranaje de Inicio. Las opciones de cada
+     sección (item_ajuste.xml) las agrega ConfiguracionActivity. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_base"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        style="@style/Widget.MiPlata.Header"
+        android:paddingStart="@dimen/space_xs">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            style="@style/Widget.MiPlata.IconButton"
+            android:src="@drawable/ic_arrow_back"
+            android:contentDescription="Volver"
+            app:tint="@color/ink_primary"/>
+
+        <TextView
+            style="@style/Widget.MiPlata.HeaderTitle"
+            android:layout_marginStart="@dimen/space_xs"
+            android:text="Configuración"/>
+
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/screen_padding"
+            android:paddingBottom="@dimen/space_lg">
+
+            <!-- Perfil: inicial, nombre y correo -->
+            <LinearLayout
+                style="@style/Widget.MiPlata.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/tvInicial"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_circle"
+                    android:backgroundTint="@color/brand_light"
+                    android:gravity="center"
+                    android:textAppearance="@style/TextAppearance.MiPlata.Title"
+                    android:textColor="@color/brand_text"
+                    android:importantForAccessibility="no"
+                    tools:text="A"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/space_md"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvNombre"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.MiPlata.Subtitle"
+                        tools:text="Angela Pérez"/>
+
+                    <TextView
+                        android:id="@+id/tvCorreo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"
+                        tools:text="angela@correo.com"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                style="@style/Widget.MiPlata.InputLabel"
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="Cuenta"/>
+
+            <LinearLayout
+                android:id="@+id/seccionCuenta"
+                style="@style/Widget.MiPlata.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="0dp"
+                android:paddingVertical="@dimen/space_xs"/>
+
+            <TextView
+                style="@style/Widget.MiPlata.InputLabel"
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="Preferencias"/>
+
+            <LinearLayout
+                android:id="@+id/seccionPreferencias"
+                style="@style/Widget.MiPlata.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="0dp"
+                android:paddingVertical="@dimen/space_xs"/>
+
+            <TextView
+                style="@style/Widget.MiPlata.InputLabel"
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="Datos de ejemplo"/>
+
+            <LinearLayout
+                android:id="@+id/seccionDemo"
+                style="@style/Widget.MiPlata.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="0dp"
+                android:paddingVertical="@dimen/space_xs"/>
+
+            <LinearLayout
+                android:id="@+id/seccionSesion"
+                style="@style/Widget.MiPlata.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:paddingHorizontal="0dp"
+                android:paddingVertical="@dimen/space_xs"/>
+
+            <TextView
+                android:id="@+id/tvVersion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:gravity="center"
+                android:textAppearance="@style/TextAppearance.MiPlata.Caption"
+                tools:text="MiPlata 1.0"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

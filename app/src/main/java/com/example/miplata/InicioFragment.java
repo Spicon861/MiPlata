@@ -1,5 +1,6 @@
 package com.example.miplata;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -18,7 +19,6 @@ import com.github.mikephil.charting.data.BarData;
 import com.github.mikephil.charting.data.BarDataSet;
 import com.github.mikephil.charting.data.BarEntry;
 import com.github.mikephil.charting.formatter.ValueFormatter;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,6 +47,7 @@ public class InicioFragment extends Fragment {
     @Override
     public void onStart() {
         super.onStart();
+        mostrarSaludo();
         suscripcion = Datos.escuchar(this::mostrar);
     }
 
@@ -60,19 +61,17 @@ public class InicioFragment extends Fragment {
         return (PrincipalActivity) requireActivity();
     }
 
-    private void setupEncabezado() {
+    /** Saludo y mes. Se llama en cada onStart por si el usuario cambió su nombre en Configuración. */
+    private void mostrarSaludo() {
         String nombre = Sesion.primerNombre();
         ((TextView) vista.findViewById(R.id.tvSaludo)).setText(
                 nombre.isEmpty() ? "¡Hola!" : "¡Hola, " + nombre + "!");
         ((TextView) vista.findViewById(R.id.tvMes)).setText(Fechas.mesAnio(System.currentTimeMillis()));
+    }
 
-        vista.findViewById(R.id.btnCerrarSesion).setOnClickListener(v ->
-                new MaterialAlertDialogBuilder(requireContext())
-                        .setTitle("¿Cerrar sesión?")
-                        .setMessage("Tendrás que ingresar tu correo y contraseña de nuevo.")
-                        .setNegativeButton("Cancelar", null)
-                        .setPositiveButton("Cerrar sesión", (d, w) -> Sesion.cerrar(requireActivity()))
-                        .show());
+    private void setupEncabezado() {
+        vista.findViewById(R.id.btnConfiguracion).setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), ConfiguracionActivity.class)));
 
         ImageButton btnOcultar = vista.findViewById(R.id.btnOcultarBalance);
         btnOcultar.setOnClickListener(v -> {
@@ -134,10 +133,10 @@ public class InicioFragment extends Fragment {
                     ? "La semana pasada no registraste gastos"
                     : "Semana pasada: " + Moneda.formatear(gastosSemanaPasada));
         } else {
-            tvBalance.setText("$ ••••••");
+            tvBalance.setText(Moneda.simbolo() + " ••••••");
             tvIngresos.setText("••••");
             tvGastos.setText("••••");
-            tvTotalSemana.setText("$ ••••");
+            tvTotalSemana.setText(Moneda.simbolo() + " ••••");
             tvComparacion.setText("Semana pasada: ••••");
         }
         // Los valores sobre las barras también se ocultan

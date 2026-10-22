@@ -58,10 +58,10 @@
                     app:tint="@color/ink_primary"/>
 
                 <ImageButton
-                    android:id="@+id/btnCerrarSesion"
+                    android:id="@+id/btnConfiguracion"
                     style="@style/Widget.MiPlata.IconButton"
-                    android:src="@drawable/ic_logout"
-                    android:contentDescription="Cerrar sesión"
+                    android:src="@drawable/ic_settings"
+                    android:contentDescription="Configuración"
                     app:tint="@color/ink_primary"/>
 
             </LinearLayout>

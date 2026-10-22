@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Una opción de Configuración: ícono + título + valor actual + flecha.
+     La crea ConfiguracionActivity.agregarOpcion(). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.MiPlata.ListItem"
+    android:paddingHorizontal="@dimen/space_md"
+    android:background="?attr/selectableItemBackground">
+
+    <ImageView
+        android:id="@+id/ivIcono"
+        style="@style/Widget.MiPlata.CategoryIcon"
+        android:backgroundTint="@color/neutral_container"
+        android:importantForAccessibility="no"
+        app:tint="@color/neutral_icon"
+        tools:src="@drawable/ic_dark_mode"/>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginHorizontal="@dimen/space_md"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvTitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.MiPlata.Body"
+            tools:text="Apariencia"/>
+
+        <TextView
+            android:id="@+id/tvValor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"
+            tools:text="Igual que el teléfono"/>
+
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/ivFlecha"
+        android:layout_width="@dimen/icon_sm"
+        android:layout_height="@dimen/icon_sm"
+        android:src="@drawable/ic_chevron_right"
+        android:importantForAccessibility="no"
+        app:tint="@color/ink_muted"/>
+
+</LinearLayout>

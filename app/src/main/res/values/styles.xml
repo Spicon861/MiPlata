@@ -277,7 +277,7 @@
     <!-- Barra inferior: solo íconos, etiqueta visible en la pestaña activa -->
     <style name="Widget.MiPlata.BottomNav" parent="Widget.MaterialComponents.BottomNavigationView">
         <item name="labelVisibilityMode">selected</item>
-        <item name="android:background">@color/white</item>
+        <item name="android:background">@color/surface_card</item>
         <item name="itemIconTint">@color/bottom_nav_colors</item>
         <item name="itemTextColor">@color/bottom_nav_colors</item>
         <item name="itemTextAppearanceActive">@style/TextAppearance.MiPlata.Caption</item>

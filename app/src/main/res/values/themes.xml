@@ -1,7 +1,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Tema base de la app. Por ahora solo modo claro: los colores de las
-         pantallas están pensados para fondo claro. -->
-    <style name="Theme.MiPlata" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <!-- Tema base de la app. DayNight: usa values/colors.xml en modo claro y
+         values-night/colors.xml en modo oscuro. El usuario elige en Configuración
+         (Sistema / Claro / Oscuro); ver Ajustes.java. -->
+    <style name="Theme.MiPlata" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <!-- Colores de marca -->
         <item name="colorPrimary">@color/brand_primary</item>
         <item name="colorPrimaryVariant">@color/green_dark</item>
@@ -10,10 +11,17 @@
         <item name="colorSecondaryVariant">@color/green_dark</item>
         <item name="colorOnSecondary">@color/white</item>
 
-        <!-- Fondo y barra de estado claros con íconos oscuros -->
+        <!-- Diálogos, hojas inferiores y calendario toman estos colores -->
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorOnSurface">@color/ink_primary</item>
+        <item name="android:colorBackground">@color/surface_base</item>
+
+        <!-- Fondo y barra de estado del color de la pantalla -->
         <item name="android:windowBackground">@color/surface_base</item>
         <item name="android:statusBarColor">@color/surface_base</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/surface_card</item>
+        <item name="android:windowLightStatusBar">@bool/barras_claras</item>
+        <item name="android:windowLightNavigationBar">@bool/barras_claras</item>
 
         <!-- Componentes con el estilo de la app -->
         <item name="bottomNavigationStyle">@style/Widget.MiPlata.BottomNav</item>

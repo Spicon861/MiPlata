@@ -367,7 +367,7 @@ public class NuevaTransaccionActivity extends AppCompatActivity {
 
         if (editandoId != null) tvToolbarTitle.setText(gasto ? "Editar gasto" : "Editar ingreso");
         else tvToolbarTitle.setText(gasto ? "Nuevo gasto" : "Nuevo ingreso");
-        tvCurrencySymbol.setText(gasto ? "-$" : "+$");
+        tvCurrencySymbol.setText((gasto ? "-" : "+") + Moneda.simbolo());
         tvCurrencySymbol.setTextColor(colorSelected);
 
         // Lista modificable: al editar, si la cuenta guardada ya no está en la lista se agrega

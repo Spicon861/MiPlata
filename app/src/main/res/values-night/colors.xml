@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modo oscuro: solo se redefinen los colores que cambian. Los nombres son los
+     mismos de values/colors.xml, así que las pantallas no necesitan cambios.
+     Verde = ingreso y rojo = gasto se mantienen, más claros para leerse sobre fondo oscuro. -->
+<resources>
+    <color name="surface_base">#0B1220</color>
+    <color name="surface_card">#172033</color>
+    <color name="surface_input">#1E293B</color>
+    <color name="ink_primary">#E2E8F0</color>
+    <color name="ink_secondary">#94A3B8</color>
+    <color name="ink_muted">#64748B</color>
+    <color name="border_input">#334155</color>
+
+    <color name="brand_text">#34D399</color>
+    <color name="brand_light">#0B3B2C</color>
+    <color name="surface_container">#233046</color>
+    <color name="surface_container_low">#1A2436</color>
+    <color name="surface_container_high">#2C3B55</color>
+    <color name="error_light">#3F1518</color>
+
+    <color name="income">#34D399</color>
+    <color name="income_container">#0B3B2C</color>
+    <color name="expense">#F87171</color>
+    <color name="expense_container">#3F1518</color>
+    <color name="expense_soft">#7A2A2A</color>
+    <color name="warning">#FBBF24</color>
+    <color name="warning_container">#3B2A0A</color>
+    <color name="info">#93C5FD</color>
+    <color name="info_container">#1E2F55</color>
+
+    <color name="chart_cat_6">#94A3B8</color>
+</resources>

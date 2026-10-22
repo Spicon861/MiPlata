@@ -11,7 +11,9 @@ import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Acceso a los datos del usuario en Firebase (usuarios/{uid}).
@@ -32,9 +34,12 @@ final class Datos {
         final List<Movimiento> movimientos;
         /** Los que tienen fecha futura, del más próximo al más lejano. No cuentan en los totales. */
         final List<Movimiento> programados;
+        /** Pagos programados (recordatorios), del que vence primero al último. */
+        final List<Pago> pagos;
 
-        Estado(boolean demo, List<Movimiento> todos) {
+        Estado(boolean demo, List<Movimiento> todos, List<Pago> pagos) {
             this.demo = demo;
+            this.pagos = pagos;
             this.movimientos = new ArrayList<>();
             this.programados = new ArrayList<>();
             for (Movimiento m : todos) {
@@ -80,14 +85,16 @@ final class Datos {
                 // Si "demo" no existe (cuenta nueva o antigua), se empieza en demo
                 Boolean demo = snap.child("perfil").child("demo").getValue(Boolean.class);
                 boolean enDemo = demo == null || demo;
+                leerCategorias(snap.child("categorias"));
                 oyente.alCambiar(new Estado(enDemo,
-                        enDemo ? Demo.movimientos() : leerMovimientos(snap.child("movimientos"))));
+                        enDemo ? Demo.movimientos() : leerMovimientos(snap.child("movimientos")),
+                        enDemo ? Demo.pagos() : leerPagos(snap.child("pagos"))));
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
                 // Sin permiso o sin conexión: se muestra la app vacía en vez de cerrarse
-                oyente.alCambiar(new Estado(false, new ArrayList<>()));
+                oyente.alCambiar(new Estado(false, new ArrayList<>(), new ArrayList<>()));
             }
         };
         ref.addValueEventListener(listener);
@@ -115,6 +122,28 @@ final class Datos {
         return lista;
     }
 
+    private static List<Pago> leerPagos(DataSnapshot nodo) {
+        List<Pago> lista = new ArrayList<>();
+        for (DataSnapshot s : nodo.getChildren()) {
+            Pago p = Pago.desde(s);
+            if (p != null) lista.add(p);
+        }
+        Collections.sort(lista, (a, b) -> Long.compare(a.vence, b.vence));
+        return lista;
+    }
+
+    /** Las categorías creadas por el usuario quedan disponibles en toda la app (Categorias.buscar). */
+    private static void leerCategorias(DataSnapshot nodo) {
+        List<Categorias.Categoria> gastos = new ArrayList<>();
+        List<Categorias.Categoria> ingresos = new ArrayList<>();
+        for (DataSnapshot s : nodo.getChildren()) {
+            boolean gasto = !"ingreso".equals(s.child("tipo").getValue(String.class));
+            Categorias.Categoria c = Categorias.desde(s, gasto);
+            if (c != null) (gasto ? gastos : ingresos).add(c);
+        }
+        Categorias.usarPropias(gastos, ingresos);
+    }
+
     static void ordenar(List<Movimiento> lista) {
         Collections.sort(lista, (a, b) -> Long.compare(b.fecha, a.fecha));
     }
@@ -131,6 +160,39 @@ final class Datos {
 
     static void eliminarMovimiento(String id) {
         usuario().child("movimientos").child(id).removeValue();
+    }
+
+    /** Crea un pago programado o, si ya tiene id, lo reemplaza con los datos editados. */
+    static void guardarPago(Pago p) {
+        DatabaseReference pagos = usuario().child("pagos");
+        (p.id == null ? pagos.push() : pagos.child(p.id)).setValue(p.aMapa());
+    }
+
+    static void eliminarPago(String id) {
+        usuario().child("pagos").child(id).removeValue();
+    }
+
+    /**
+     * Registra el gasto del pago y lo pasa a la siguiente fecha (o a Pagados si
+     * era de una vez). Las dos cosas se guardan juntas: o se hacen ambas o ninguna.
+     */
+    static void marcarPagado(Pago p) {
+        if (p.id == null) return;
+        long ahora = System.currentTimeMillis();
+        DatabaseReference ref = usuario();
+        String idMovimiento = ref.child("movimientos").push().getKey();
+        Map<String, Object> cambios = new HashMap<>();
+        cambios.put("movimientos/" + idMovimiento, p.comoMovimiento(ahora).aMapa());
+        cambios.put("pagos/" + p.id, p.despuesDePagar(ahora).aMapa());
+        ref.updateChildren(cambios);
+    }
+
+    static void guardarCategoria(String nombre, String claveIcono, boolean gasto) {
+        usuario().child("categorias").push().setValue(Categorias.aMapa(nombre, claveIcono, gasto));
+    }
+
+    static void eliminarCategoria(String id) {
+        usuario().child("categorias").child(id).removeValue();
     }
 
     /** Activa o desactiva el modo demo. Los datos reales no se tocan. */

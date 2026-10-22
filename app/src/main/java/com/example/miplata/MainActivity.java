@@ -105,7 +105,10 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void irAInicio() {
-        startActivity(new Intent(this, PrincipalActivity.class));
+        // Pasa los extras (ej. abrir Pagos desde una notificación)
+        Intent intent = new Intent(this, PrincipalActivity.class);
+        if (getIntent().getExtras() != null) intent.putExtras(getIntent().getExtras());
+        startActivity(intent);
         finish(); // el login no queda detrás: "atrás" desde Inicio sale de la app
     }
 }

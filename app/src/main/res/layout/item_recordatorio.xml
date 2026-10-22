@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tarjeta de un recordatorio de pago. El color de la insignia indica el
-     estado: ámbar = por vencer, verde = pagado, gris = programado. -->
+<!-- Tarjeta de un pago programado. El color de la insignia indica el
+     estado: ámbar = vencido o por vencer, verde = pagado, gris = más adelante. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     style="@style/Widget.MiPlata.Card"
+    android:foreground="?attr/selectableItemBackground"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/space_sm">
@@ -43,7 +44,7 @@
                 android:id="@+id/tvFecha"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:maxLines="1"
+                android:maxLines="2"
                 android:ellipsize="end"
                 android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"
                 tools:text="18 oct · en 2 días"/>
@@ -78,7 +79,7 @@
         style="@style/Widget.MiPlata.Button.Small"
         android:layout_gravity="end"
         android:layout_marginTop="@dimen/space_md"
-        android:text="Pagar"
+        android:text="Marcar pagado"
         android:visibility="gone"
         tools:visibility="visible"/>
 

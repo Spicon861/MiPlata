@@ -1,5 +1,7 @@
 package com.example.miplata;
 
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,54 +12,28 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import java.text.SimpleDateFormat;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
-/** Sección Pagos: recordatorios de facturas (por ahora solo en la demo). */
+/**
+ * Sección Pagos: pagos programados (arriendo, servicios, suscripciones).
+ * Muestra lo que vence pronto, lo que viene más adelante, los movimientos con
+ * fecha futura y lo ya pagado. Cada pago se puede marcar como pagado, editar
+ * o eliminar.
+ */
 public class PagosFragment extends Fragment {
-
-    /** Ámbar = por vencer, gris = programado, verde = ya pagado. El rojo queda para los gastos. */
-    private enum Estado {
-        POR_VENCER("Por vencer", R.color.warning, R.color.warning_container),
-        PROGRAMADO("Programado", R.color.ink_secondary, R.color.neutral_container),
-        PAGADO("Pagado", R.color.income, R.color.income_container);
-
-        final String etiqueta;
-        final int color, fondo;
-
-        Estado(String etiqueta, int color, int fondo) {
-            this.etiqueta = etiqueta;
-            this.color = color;
-            this.fondo = fondo;
-        }
-    }
-
-    private static class Recordatorio {
-        final String nombre, fecha;
-        final long monto;
-        @DrawableRes final int icono;
-        final Estado estado;
-
-        Recordatorio(String nombre, String fecha, long monto, @DrawableRes int icono, Estado estado) {
-            this.nombre = nombre;
-            this.fecha = fecha;
-            this.monto = monto;
-            this.icono = icono;
-            this.estado = estado;
-        }
-    }
 
     private View vista;
     private LinearLayout historialContent;
     private Datos.Suscripcion suscripcion;
     private boolean historialVisible = false;
+    private boolean enDemo = false;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -70,43 +46,22 @@ public class PagosFragment extends Fragment {
         vista = view;
         historialContent = view.findViewById(R.id.historialContent);
 
-        view.findViewById(R.id.btnNuevoRecordatorio).setOnClickListener(v -> Toast.makeText(requireContext(),
-                "Disponible en una próxima versión", Toast.LENGTH_SHORT).show());
+        view.findViewById(R.id.btnNuevoRecordatorio).setOnClickListener(v -> nuevoPago());
         view.findViewById(R.id.toggleHistorial).setOnClickListener(v -> toggleHistorial());
 
         FrameLayout vacio = view.findViewById(R.id.vacioPagos);
-        vacio.addView(Navegacion.crearVacio(vacio, R.drawable.ic_calendar_today,
+        View contenidoVacio = Navegacion.crearVacio(vacio, R.drawable.ic_calendar_today,
                 "Aún no tienes pagos programados",
-                "Pronto podrás crear recordatorios para tus facturas y suscripciones."));
-
-        // Recordatorios de la demo, con fechas relativas a hoy
-        // (crear recordatorios propios llega en una próxima versión)
-        List<Recordatorio> porVencer = new ArrayList<>();
-        porVencer.add(new Recordatorio("Energía · Enel", vence(2), 185_000, R.drawable.ic_electric_bolt, Estado.POR_VENCER));
-        porVencer.add(new Recordatorio("Internet · Claro", vence(6), 110_000, R.drawable.ic_wifi, Estado.POR_VENCER));
-
-        List<Recordatorio> proximos = new ArrayList<>();
-        proximos.add(new Recordatorio("Arriendo", fecha(16) + " · mensual", 950_000, R.drawable.ic_apartment, Estado.PROGRAMADO));
-        proximos.add(new Recordatorio("Netflix + Spotify", fecha(19) + " · débito automático", 45_000, R.drawable.ic_subscriptions, Estado.PROGRAMADO));
-
-        List<Recordatorio> pagados = new ArrayList<>();
-        pagados.add(new Recordatorio("Acueducto", "Pagado el " + fecha(-2), 85_000, R.drawable.ic_water_drop, Estado.PAGADO));
-
-        mostrarResumen(porVencer, proximos);
-        llenar(view.findViewById(R.id.vencenProntoContainer), porVencer);
-        llenar(view.findViewById(R.id.proximasSemanasContainer), proximos);
-        llenar(historialContent, pagados);
-        ((TextView) view.findViewById(R.id.tvPagadosTitulo)).setText("Pagados (" + pagados.size() + ")");
+                "Toca + arriba para agregar tu arriendo, servicios o suscripciones. "
+                        + "Te avisaremos antes de que venzan.");
+        contenidoVacio.setOnClickListener(v -> nuevoPago());
+        vacio.addView(contenidoVacio);
     }
 
     @Override
     public void onStart() {
         super.onStart();
-        suscripcion = Datos.escuchar(estado -> {
-            Demo.configurarAviso(vista, estado.demo);
-            vista.findViewById(R.id.contenidoPagos).setVisibility(estado.demo ? View.VISIBLE : View.GONE);
-            vista.findViewById(R.id.vacioPagos).setVisibility(estado.demo ? View.GONE : View.VISIBLE);
-        });
+        suscripcion = Datos.escuchar(this::mostrar);
     }
 
     @Override
@@ -115,55 +70,147 @@ public class PagosFragment extends Fragment {
         if (suscripcion != null) suscripcion.cancelar();
     }
 
-    /** "16 oct" para dentro de `dias` días (negativo = hace días). */
-    private static String fecha(int dias) {
-        long cuando = System.currentTimeMillis() + dias * 24L * 60 * 60 * 1000;
-        return new SimpleDateFormat("d MMM", Fechas.CO).format(new Date(cuando)).replace(".", "");
+    private void nuevoPago() {
+        Context context = requireContext();
+        // En la demo no se guarda nada: primero hay que salir de ella
+        if (enDemo) {
+            Demo.preguntarSalir(context, () -> startActivity(new Intent(context, NuevoPagoActivity.class)));
+        } else {
+            startActivity(new Intent(context, NuevoPagoActivity.class));
+        }
     }
 
-    private static String vence(int dias) {
-        return fecha(dias) + " · en " + dias + " días";
+    private void mostrar(Datos.Estado estado) {
+        enDemo = estado.demo;
+        Demo.configurarAviso(vista, estado.demo);
+
+        List<Pago> vencenPronto = new ArrayList<>();
+        List<Pago> proximos = new ArrayList<>();
+        List<Pago> pagados = new ArrayList<>();
+        long inicioMes = Fechas.inicioMes(0);
+        for (Pago p : estado.pagos) {
+            Pago.Estado e = p.estado();
+            if (e == Pago.Estado.PAGADO) pagados.add(p);
+            else if (e == Pago.Estado.PROXIMO) proximos.add(p);
+            else vencenPronto.add(p);
+            // Los que se repiten y ya se pagaron este mes también aparecen en Pagados
+            if (p.seRepite() && p.ultimoPago != null && p.ultimoPago >= inicioMes) pagados.add(p);
+        }
+
+        boolean sinNada = estado.pagos.isEmpty() && estado.programados.isEmpty();
+        vista.findViewById(R.id.contenidoPagos).setVisibility(sinNada ? View.GONE : View.VISIBLE);
+        vista.findViewById(R.id.vacioPagos).setVisibility(sinNada ? View.VISIBLE : View.GONE);
+        if (sinNada) return;
+
+        mostrarResumen(estado.pagos);
+        llenarSeccion(R.id.tituloVencen, R.id.vencenProntoContainer, vencenPronto);
+        llenarSeccion(R.id.tituloProximos, R.id.proximasSemanasContainer, proximos);
+        mostrarFuturos(estado.programados);
+
+        llenar(historialContent, pagados, true);
+        vista.findViewById(R.id.toggleHistorial).setVisibility(pagados.isEmpty() ? View.GONE : View.VISIBLE);
+        if (pagados.isEmpty() && historialVisible) toggleHistorial();
+        ((TextView) vista.findViewById(R.id.tvPagadosTitulo)).setText("Pagados (" + pagados.size() + ")");
     }
 
-    private void mostrarResumen(List<Recordatorio> porVencer, List<Recordatorio> proximos) {
+    /** Lo pendiente de este mes (incluye lo vencido) y cuántos vencen en los próximos días. */
+    private void mostrarResumen(List<Pago> pagos) {
+        long finMes = Fechas.inicioMes(1);
         long total = 0;
-        for (Recordatorio r : porVencer) total += r.monto;
-        for (Recordatorio r : proximos) total += r.monto;
-
+        int urgentes = 0;
+        for (Pago p : pagos) {
+            Pago.Estado e = p.estado();
+            if (e == Pago.Estado.PAGADO) continue;
+            if (p.vence < finMes) total += p.monto;
+            if (e != Pago.Estado.PROXIMO) urgentes++;
+        }
         ((TextView) vista.findViewById(R.id.tvResumenTitulo)).setText(
                 "Por pagar en " + Fechas.mes(System.currentTimeMillis()));
         ((TextView) vista.findViewById(R.id.tvTotalPorPagar)).setText(Moneda.formatear(total));
-        ((TextView) vista.findViewById(R.id.tvUrgentes)).setText(
-                porVencer.size() == 1 ? "1 vence esta semana" : porVencer.size() + " vencen esta semana");
+        // Ámbar con "!" si hay algo pendiente; verde con chulo si todo está al día
+        TextView tvUrgentes = vista.findViewById(R.id.tvUrgentes);
+        ImageView ivUrgentes = vista.findViewById(R.id.ivUrgentes);
+        int color = requireContext().getColor(urgentes == 0 ? R.color.income : R.color.warning);
+        tvUrgentes.setTextColor(color);
+        ivUrgentes.setColorFilter(color);
+        ivUrgentes.setImageResource(urgentes == 0 ? R.drawable.ic_check_circle : R.drawable.ic_priority_high);
+        tvUrgentes.setText(urgentes == 0 ? "Estás al día: nada vence en los próximos 7 días"
+                : urgentes == 1 ? "1 pago vence pronto"
+                : urgentes + " pagos vencen pronto");
     }
 
-    private void llenar(LinearLayout contenedor, List<Recordatorio> recordatorios) {
+    private void llenarSeccion(int idTitulo, int idContenedor, List<Pago> pagos) {
+        vista.findViewById(idTitulo).setVisibility(pagos.isEmpty() ? View.GONE : View.VISIBLE);
+        llenar(vista.findViewById(idContenedor), pagos, false);
+    }
+
+    private void llenar(LinearLayout contenedor, List<Pago> pagos, boolean comoPagados) {
         contenedor.removeAllViews();
         LayoutInflater inflater = LayoutInflater.from(requireContext());
-        for (Recordatorio r : recordatorios) {
-            contenedor.addView(crearTarjeta(inflater, contenedor, r));
-        }
+        for (Pago p : pagos) contenedor.addView(crearTarjeta(inflater, contenedor, p, comoPagados));
     }
 
-    private View crearTarjeta(LayoutInflater inflater, LinearLayout padre, Recordatorio r) {
+    /** Los movimientos registrados con fecha futura desde el formulario de +. */
+    private void mostrarFuturos(List<Movimiento> programados) {
+        vista.findViewById(R.id.tituloFuturos).setVisibility(programados.isEmpty() ? View.GONE : View.VISIBLE);
+        LinearLayout contenedor = vista.findViewById(R.id.futurosContainer);
+        contenedor.setVisibility(programados.isEmpty() ? View.GONE : View.VISIBLE);
+        contenedor.removeAllViews();
+        LayoutInflater inflater = LayoutInflater.from(requireContext());
+        for (Movimiento m : programados) contenedor.addView(m.crearFila(inflater, contenedor));
+    }
+
+    /**
+     * Tarjeta de un pago. comoPagado = true la muestra en verde con la fecha en
+     * que se pagó (para los que se repiten, aunque ya tengan una nueva fecha).
+     */
+    private View crearTarjeta(LayoutInflater inflater, LinearLayout padre, Pago p, boolean comoPagado) {
+        Context context = requireContext();
         View card = inflater.inflate(R.layout.item_recordatorio, padre, false);
-        ((ImageView) card.findViewById(R.id.ivIcono)).setImageResource(r.icono);
-        ((TextView) card.findViewById(R.id.tvNombre)).setText(r.nombre);
-        ((TextView) card.findViewById(R.id.tvFecha)).setText(r.fecha);
-        ((TextView) card.findViewById(R.id.tvMonto)).setText(Moneda.formatear(r.monto));
+        Pago.Estado estado = comoPagado ? Pago.Estado.PAGADO : p.estado();
+
+        ((ImageView) card.findViewById(R.id.ivIcono)).setImageResource(Categorias.buscar(p.categoria).icono);
+        ((TextView) card.findViewById(R.id.tvNombre)).setText(p.nombre);
+        ((TextView) card.findViewById(R.id.tvFecha)).setText(comoPagado && p.ultimoPago != null
+                ? "Pagado el " + Fechas.diaMes(p.ultimoPago)
+                : p.cuando() + (p.seRepite() ? " · " + p.nombreFrecuencia().toLowerCase(Fechas.CO) : ""));
+        ((TextView) card.findViewById(R.id.tvMonto)).setText(Moneda.formatear(p.monto));
 
         TextView tvEstado = card.findViewById(R.id.tvEstado);
-        tvEstado.setText(r.estado.etiqueta);
-        tvEstado.setTextColor(requireContext().getColor(r.estado.color));
-        tvEstado.setBackgroundTintList(requireContext().getColorStateList(r.estado.fondo));
+        tvEstado.setText(estado.etiqueta);
+        tvEstado.setTextColor(context.getColor(estado.color));
+        tvEstado.setBackgroundTintList(context.getColorStateList(estado.fondo));
 
         View btnPagar = card.findViewById(R.id.btnPagar);
-        if (r.estado == Estado.POR_VENCER) {
-            btnPagar.setVisibility(View.VISIBLE);
-            btnPagar.setOnClickListener(v -> Toast.makeText(requireContext(),
-                    "Disponible en una próxima versión", Toast.LENGTH_SHORT).show());
-        }
+        boolean pendiente = estado == Pago.Estado.VENCIDO || estado == Pago.Estado.POR_VENCER;
+        btnPagar.setVisibility(pendiente ? View.VISIBLE : View.GONE);
+        btnPagar.setOnClickListener(v -> confirmarPago(context, p, enDemo));
+
+        card.setOnClickListener(v -> DetallePago.mostrar(context, p, enDemo));
         return card;
+    }
+
+    /** Pregunta antes de registrar el gasto. Lo usan la tarjeta y el detalle del pago. */
+    static void confirmarPago(Context context, Pago p, boolean enDemo) {
+        if (enDemo || p.id == null) {
+            Toast.makeText(context, "Los pagos de ejemplo no se pueden marcar. Sal de la demo para usar los tuyos.",
+                    Toast.LENGTH_LONG).show();
+            return;
+        }
+        String cuenta = p.cuenta.isEmpty() ? "" : " desde " + p.cuenta;
+        String siguiente = p.seRepite()
+                ? "\n\nEl próximo pago queda para el " + Fechas.diaMes(p.siguienteVence()) + "."
+                : "";
+        new MaterialAlertDialogBuilder(context)
+                .setTitle("¿Ya pagaste " + p.nombre + "?")
+                .setMessage("Se registrará un gasto de " + Moneda.formatear(p.monto) + " en "
+                        + p.categoria + cuenta + "." + siguiente)
+                .setNegativeButton("Cancelar", null)
+                .setPositiveButton("Sí, lo pagué", (d, w) -> {
+                    Datos.marcarPagado(p);
+                    Toast.makeText(context, "Pago registrado", Toast.LENGTH_SHORT).show();
+                })
+                .show();
     }
 
     private void toggleHistorial() {

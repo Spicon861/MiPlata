@@ -16,5 +16,7 @@ public class MiPlataApp extends Application {
         FirebaseDatabase.getInstance().setPersistenceEnabled(true);
         // Modo claro/oscuro y moneda elegidos en Configuración
         Ajustes.cargar(this);
+        // Revisión diaria de pagos por vencer (notificaciones)
+        RecordatorioPagos.programar(this);
     }
 }

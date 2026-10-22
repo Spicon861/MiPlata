@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Un ícono elegible en el diálogo "Nueva categoría" (NuevaCategoria.java). -->
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:background="@drawable/bg_circle"
+    android:backgroundTint="@color/neutral_container"
+    android:padding="12dp"
+    android:scaleType="fitCenter"/>

@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Formulario de un pago programado (nuevo o editar). Lo maneja NuevoPagoActivity. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_base"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        style="@style/Widget.MiPlata.Header"
+        android:paddingStart="@dimen/space_xs">
+
+        <ImageButton
+            android:id="@+id/btnClose"
+            style="@style/Widget.MiPlata.IconButton"
+            android:src="@drawable/ic_close"
+            android:contentDescription="Cerrar"
+            app:tint="@color/ink_primary"/>
+
+        <TextView
+            android:id="@+id/tvToolbarTitle"
+            style="@style/Widget.MiPlata.HeaderTitle"
+            android:layout_marginStart="@dimen/space_xs"
+            android:text="Nuevo pago programado"/>
+
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/screen_padding"
+            android:paddingBottom="@dimen/space_md">
+
+            <!-- Monto -->
+            <LinearLayout
+                style="@style/Widget.MiPlata.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/space_lg">
+
+                <TextView
+                    android:id="@+id/tvCurrencySymbol"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.MiPlata.Display"
+                    tools:text="$"/>
+
+                <EditText
+                    android:id="@+id/etAmount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_sm"
+                    android:minWidth="120dp"
+                    android:background="@null"
+                    android:hint="0"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="11"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.MiPlata.Display"
+                    android:textColorHint="@color/ink_muted"/>
+
+            </LinearLayout>
+
+            <!-- Nombre -->
+            <TextView
+                style="@style/Widget.MiPlata.InputLabel"
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="¿Qué vas a pagar?"/>
+
+            <LinearLayout style="@style/Widget.MiPlata.InputField">
+
+                <ImageView
+                    style="@style/Widget.MiPlata.InputIcon"
+                    android:src="@drawable/ic_receipt_long"/>
+
+                <EditText
+                    android:id="@+id/etNombre"
+                    style="@style/Widget.MiPlata.EditText"
+                    android:hint="Ej: Arriendo, Internet, Netflix"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapSentences"
+                    android:maxLength="40"/>
+
+            </LinearLayout>
+
+            <!-- Cuándo y cada cuánto -->
+            <TextView
+                style="@style/Widget.MiPlata.InputLabel"
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="¿Cuándo vence?"/>
+
+            <LinearLayout
+                style="@style/Widget.MiPlata.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/space_xs">
+
+                <LinearLayout
+                    android:id="@+id/filaFecha"
+                    style="@style/Widget.MiPlata.ListItem"
+                    android:background="?attr/selectableItemBackground"
+                    android:contentDescription="Cambiar fecha de vencimiento">
+
+                    <ImageView
+                        style="@style/Widget.MiPlata.CategoryIcon"
+                        android:backgroundTint="@color/neutral_container"
+                        android:src="@drawable/ic_calendar_today"
+                        android:importantForAccessibility="no"
+                        app:tint="@color/neutral_icon"/>
+
+                    <TextView
+                        android:id="@+id/tvFecha"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/space_md"
+                        android:textAppearance="@style/TextAppearance.MiPlata.Body"
+                        tools:text="Jueves 5 de noviembre"/>
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_sm"
+                        android:layout_height="@dimen/icon_sm"
+                        android:layout_marginHorizontal="12dp"
+                        android:src="@drawable/ic_chevron_right"
+                        android:importantForAccessibility="no"
+                        app:tint="@color/ink_muted"/>
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:text="Se repite"
+                    android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"/>
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:layout_marginBottom="@dimen/space_sm"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/chipsFrecuencia"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"/>
+
+                </HorizontalScrollView>
+
+            </LinearLayout>
+
+            <!-- Categoría y cuenta -->
+            <TextView
+                style="@style/Widget.MiPlata.InputLabel"
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="Detalles"/>
+
+            <LinearLayout
+                style="@style/Widget.MiPlata.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/space_xs">
+
+                <LinearLayout style="@style/Widget.MiPlata.ListItem">
+
+                    <ImageView
+                        android:id="@+id/ivCategoria"
+                        style="@style/Widget.MiPlata.CategoryIcon"
+                        android:backgroundTint="@color/neutral_container"
+                        android:src="@drawable/ic_home"
+                        android:contentDescription="Categoría"
+                        app:tint="@color/neutral_icon"/>
+
+                    <Spinner
+                        android:id="@+id/spinnerCategoria"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/touch_target"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/space_sm"/>
+
+                </LinearLayout>
+
+                <LinearLayout style="@style/Widget.MiPlata.ListItem">
+
+                    <ImageView
+                        style="@style/Widget.MiPlata.CategoryIcon"
+                        android:backgroundTint="@color/neutral_container"
+                        android:src="@drawable/ic_credit_card"
+                        android:contentDescription="Cuenta"
+                        app:tint="@color/neutral_icon"/>
+
+                    <Spinner
+                        android:id="@+id/spinnerCuenta"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/touch_target"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/space_sm"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:paddingHorizontal="@dimen/space_md"
+                android:paddingVertical="12dp"
+                android:background="@drawable/bg_card_white"
+                android:backgroundTint="@color/info_container"
+                android:text="Te avisaremos con una notificación el día anterior y el día que vence. Cuando lo pagues, márcalo como pagado y se registrará el gasto."
+                android:textAppearance="@style/TextAppearance.MiPlata.BodySmall"
+                android:textColor="@color/info"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/btnGuardar"
+        style="@style/Widget.MiPlata.Button.Primary"
+        android:layout_margin="@dimen/screen_padding">
+
+        <ImageView
+            android:layout_width="@dimen/icon_sm"
+            android:layout_height="@dimen/icon_sm"
+            android:layout_marginEnd="@dimen/space_sm"
+            android:src="@drawable/ic_check_circle"
+            android:importantForAccessibility="no"
+            app:tint="@color/white"/>
+
+        <TextView
+            android:id="@+id/tvBtnGuardar"
+            style="@style/Widget.MiPlata.ButtonText"
+            android:text="Guardar"/>
+
+    </LinearLayout>
+
+</LinearLayout>

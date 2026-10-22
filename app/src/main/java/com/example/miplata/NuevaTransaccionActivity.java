@@ -24,6 +24,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.datepicker.MaterialDatePicker;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.timepicker.MaterialTimePicker;
 import com.google.android.material.timepicker.TimeFormat;
 
@@ -71,6 +72,8 @@ public class NuevaTransaccionActivity extends AppCompatActivity {
     private EditText etAmount, etNota;
     private Spinner spinnerCuenta;
     private GridLayout categoryGrid;
+
+    private static final String TARJETA_NUEVA = "nueva";
 
     private boolean isGasto = true;
     private String currentCategory;
@@ -305,7 +308,12 @@ public class NuevaTransaccionActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        if (Sesion.usuario() != null) suscripcion = Datos.escuchar(estado -> enDemo = estado.demo);
+        if (Sesion.usuario() == null) return;
+        suscripcion = Datos.escuchar(estado -> {
+            enDemo = estado.demo;
+            // Las categorías del usuario llegan (o cambian) con los datos: se redibuja la grilla
+            renderCategories(Categorias.de(isGasto));
+        });
     }
 
     @Override
@@ -383,13 +391,13 @@ public class NuevaTransaccionActivity extends AppCompatActivity {
             spinnerCuenta.setSelection(cuentas.indexOf(cuentaInicial));
         }
 
-        renderCategories(gasto ? Categorias.GASTOS : Categorias.INGRESOS);
+        renderCategories(Categorias.de(gasto));
     }
 
-    private void renderCategories(Categorias.Categoria[] categorias) {
+    private void renderCategories(List<Categorias.Categoria> categorias) {
         categoryGrid.removeAllViews();
         // Se conserva la categoría elegida si existe para este tipo (al editar); si no, la primera
-        String elegida = categorias[0].nombre;
+        String elegida = categorias.get(0).nombre;
         for (Categorias.Categoria c : categorias) {
             if (c.nombre.equals(currentCategory)) elegida = c.nombre;
         }
@@ -404,11 +412,57 @@ public class NuevaTransaccionActivity extends AppCompatActivity {
             label.setText(categoria.nombre);
 
             card.setOnClickListener(v -> selectCategory(card, categoria.nombre));
+            // Las creadas por el usuario se eliminan manteniendo presionado
+            if (categoria.id != null) {
+                card.setOnLongClickListener(v -> {
+                    eliminarCategoria(categoria);
+                    return true;
+                });
+            }
             categoryGrid.addView(card);
             label.post(() -> ajustarPalabras(label));
             if (categoria.nombre.equals(elegida)) tarjetaElegida = card;
         }
+        agregarTarjetaNueva(inflater);
         selectCategory(tarjetaElegida, elegida);
+    }
+
+    /** Última tarjeta de la grilla: "Nueva", para crear una categoría propia. */
+    private void agregarTarjetaNueva(LayoutInflater inflater) {
+        View card = inflater.inflate(R.layout.item_categoria, categoryGrid, false);
+        card.setTag(TARJETA_NUEVA);
+        ImageView icon = card.findViewById(R.id.ivIcono);
+        icon.setImageResource(R.drawable.ic_add);
+        icon.setBackgroundTintList(getColorStateList(R.color.brand_light));
+        icon.setColorFilter(getColor(R.color.brand_text));
+        TextView label = card.findViewById(R.id.tvNombre);
+        label.setText("Nueva");
+        label.setTextColor(getColor(R.color.brand_text));
+        card.setContentDescription("Crear categoría");
+        card.setOnClickListener(v -> crearCategoria());
+        categoryGrid.addView(card);
+    }
+
+    private void crearCategoria() {
+        // Las categorías se guardan en la cuenta: en la demo primero hay que salir
+        if (enDemo) {
+            Demo.preguntarSalir(this, this::crearCategoria);
+            return;
+        }
+        NuevaCategoria.mostrar(this, isGasto, nombre -> {
+            // Queda elegida cuando llegue de Firebase y se redibuje la grilla
+            currentCategory = nombre;
+        });
+    }
+
+    private void eliminarCategoria(Categorias.Categoria categoria) {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("¿Eliminar \"" + categoria.nombre + "\"?")
+                .setMessage("Ya no aparecerá para elegir. Los movimientos que ya tienen esta "
+                        + "categoría no cambian.")
+                .setNegativeButton("Cancelar", null)
+                .setPositiveButton("Eliminar", (d, w) -> Datos.eliminarCategoria(categoria.id))
+                .show();
     }
 
     /**
@@ -441,6 +495,7 @@ public class NuevaTransaccionActivity extends AppCompatActivity {
         currentCategory = nombre;
         for (int i = 0; i < categoryGrid.getChildCount(); i++) {
             View child = categoryGrid.getChildAt(i);
+            if (TARJETA_NUEVA.equals(child.getTag())) continue;
             boolean isSelected = child == selectedCard;
             child.setBackgroundResource(isSelected ? R.drawable.bg_card_selected : R.drawable.bg_card_white);
             ImageView icon = child.findViewById(R.id.ivIcono);

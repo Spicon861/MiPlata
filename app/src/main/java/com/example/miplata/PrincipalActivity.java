@@ -21,6 +21,8 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 public class PrincipalActivity extends AppCompatActivity {
 
     private static final String ESTADO_PESTANA = "pestana";
+    /** Extra para abrir directo en Pagos (lo usa la notificación de pagos por vencer). */
+    static final String EXTRA_ABRIR_PAGOS = "abrir_pagos";
 
     private BottomNavigationView barra;
     @IdRes private int pestanaActual = R.id.nav_inicio;
@@ -44,6 +46,8 @@ public class PrincipalActivity extends AppCompatActivity {
 
         if (savedInstanceState != null) {
             pestanaActual = savedInstanceState.getInt(ESTADO_PESTANA, R.id.nav_inicio);
+        } else if (getIntent().getBooleanExtra(EXTRA_ABRIR_PAGOS, false)) {
+            pestanaActual = R.id.nav_recordatorios;
         }
         mostrarSeccion(pestanaActual);
 

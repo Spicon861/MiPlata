@@ -114,8 +114,24 @@ public class InicioFragment extends Fragment {
         }
 
         mostrarMontos();
+        mostrarAvisoPagos(estado.pagos);
         mostrarGrafico(gastosPorDia);
         mostrarRecientes(estado.movimientos);
+    }
+
+    /** Número sobre la campana: pagos vencidos o que vencen en los próximos días. */
+    private void mostrarAvisoPagos(List<Pago> pagos) {
+        int urgentes = 0;
+        for (Pago p : pagos) {
+            Pago.Estado e = p.estado();
+            if (e == Pago.Estado.VENCIDO || e == Pago.Estado.POR_VENCER) urgentes++;
+        }
+        TextView badge = vista.findViewById(R.id.tvBadgePagos);
+        badge.setVisibility(urgentes == 0 ? View.GONE : View.VISIBLE);
+        badge.setText(urgentes > 9 ? "9+" : String.valueOf(urgentes));
+        vista.findViewById(R.id.btnNotificaciones).setContentDescription(urgentes == 0
+                ? "Pagos programados"
+                : "Pagos programados, " + urgentes + " por vencer");
     }
 
     private void mostrarMontos() {

@@ -80,6 +80,11 @@ final class Fechas {
         return new SimpleDateFormat("MMMM", CO).format(new Date(fecha));
     }
 
+    /** "3 oct". */
+    static String diaMes(long fecha) {
+        return new SimpleDateFormat("d MMM", CO).format(new Date(fecha)).replace(".", "");
+    }
+
     /** "Jueves 22 de octubre de 2026". */
     static String diaCompleto(long fecha) {
         return mayuscula(new SimpleDateFormat("EEEE d 'de' MMMM 'de' yyyy", CO).format(new Date(fecha)));

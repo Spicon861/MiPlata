@@ -5,6 +5,8 @@
     <!-- Para guardar dónde ocurrió cada gasto o ingreso -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Avisos de pagos programados que vencen -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:name=".MiPlataApp"
@@ -56,6 +58,11 @@
         <!-- Configuración (engranaje en Inicio) -->
         <activity
             android:name=".ConfiguracionActivity"
+            android:exported="false" />
+
+        <!-- Formulario de pagos programados (sección Pagos) -->
+        <activity
+            android:name=".NuevoPagoActivity"
             android:exported="false" />
     </application>
 

@@ -54,6 +54,23 @@ final class Demo {
         return l;
     }
 
+    /** Pagos programados de ejemplo, con fechas relativas a hoy. */
+    static List<Pago> pagos() {
+        long hoy = Fechas.inicioDia(System.currentTimeMillis());
+        List<Pago> l = new ArrayList<>();
+        l.add(new Pago("Energía · Enel", 185_000, "Hogar & Serv.", "PSE",
+                hoy + 2 * DIA, Pago.MENSUAL, false, null));
+        l.add(new Pago("Internet · Claro", 110_000, "Hogar & Serv.", "Débito automático",
+                hoy + 6 * DIA, Pago.MENSUAL, false, null));
+        l.add(new Pago("Arriendo", 950_000, "Hogar & Serv.", "Transferencia",
+                hoy + 16 * DIA, Pago.MENSUAL, false, null));
+        l.add(new Pago("Netflix + Spotify", 45_000, "Ocio & Viajes", "Tarjeta crédito",
+                hoy + 19 * DIA, Pago.MENSUAL, false, null));
+        l.add(new Pago("Acueducto", 85_000, "Hogar & Serv.", "PSE",
+                hoy - 2 * DIA, Pago.UNA_VEZ, true, hoy - 2 * DIA));
+        return l;
+    }
+
     /** Movimiento de hace `dias` días a la hora indicada (nunca en el futuro). */
     private static Movimiento m(int dias, int hora, int minuto, long monto,
                                 String categoria, String cuenta, String nota) {

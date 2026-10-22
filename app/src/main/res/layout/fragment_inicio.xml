@@ -50,12 +50,39 @@
 
                 </LinearLayout>
 
-                <ImageButton
-                    android:id="@+id/btnNotificaciones"
-                    style="@style/Widget.MiPlata.IconButton"
-                    android:src="@drawable/ic_notification"
-                    android:contentDescription="Pagos pendientes"
-                    app:tint="@color/ink_primary"/>
+                <!-- Campana: abre Pagos. El número cuenta los pagos vencidos o por vencer -->
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <ImageButton
+                        android:id="@+id/btnNotificaciones"
+                        style="@style/Widget.MiPlata.IconButton"
+                        android:src="@drawable/ic_notification"
+                        android:contentDescription="Pagos programados"
+                        app:tint="@color/ink_primary"/>
+
+                    <TextView
+                        android:id="@+id/tvBadgePagos"
+                        android:layout_width="wrap_content"
+                        android:layout_height="18dp"
+                        android:minWidth="18dp"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginEnd="6dp"
+                        android:paddingHorizontal="4dp"
+                        android:background="@drawable/bg_badge_green"
+                        android:backgroundTint="@color/warning"
+                        android:gravity="center"
+                        android:importantForAccessibility="no"
+                        android:textColor="@color/surface_card"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        tools:text="2"
+                        tools:visibility="visible"/>
+
+                </FrameLayout>
 
                 <ImageButton
                     android:id="@+id/btnConfiguracion"

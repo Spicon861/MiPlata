@@ -1,7 +1,11 @@
 package com.example.miplata;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Color;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -10,25 +14,28 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.google.android.gms.maps.CameraUpdateFactory;
-import com.google.android.gms.maps.GoogleMapOptions;
-import com.google.android.gms.maps.MapView;
-import com.google.android.gms.maps.model.LatLng;
-import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
+import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
+import org.osmdroid.util.GeoPoint;
+import org.osmdroid.views.CustomZoomButtonsController;
+import org.osmdroid.views.MapView;
+import org.osmdroid.views.overlay.CopyrightOverlay;
+import org.osmdroid.views.overlay.Marker;
+import org.osmdroid.views.overlay.TilesOverlay;
 
 import java.util.Locale;
 
 /**
  * Hoja inferior con el detalle de un movimiento (sheet_movimiento.xml):
- * todos sus datos, dónde ocurrió (con mapa de Google Maps) y los botones
+ * todos sus datos, dónde ocurrió (con mapa de OpenStreetMap) y los botones
  * Editar y Eliminar.
  */
 final class DetalleMovimiento {
 
-    private static final float ZOOM_CALLE = 16f;
+    private static final double ZOOM_CALLE = 17.0;
 
     private DetalleMovimiento() {}
 
@@ -47,14 +54,10 @@ final class DetalleMovimiento {
         hoja.getBehavior().setSkipCollapsed(true);
         if (mapa != null) {
             // El MapView necesita que le avisen del ciclo de vida de la hoja
-            hoja.setOnShowListener(d -> {
-                mapa.onStart();
-                mapa.onResume();
-            });
+            hoja.setOnShowListener(d -> mapa.onResume());
             hoja.setOnDismissListener(d -> {
                 mapa.onPause();
-                mapa.onStop();
-                mapa.onDestroy();
+                mapa.onDetach();
             });
         }
         hoja.show();
@@ -144,23 +147,51 @@ final class DetalleMovimiento {
                 : m.lugar);
         btnAbrir.setOnClickListener(b -> Ubicacion.abrirEnMapas(context, lat, lng));
 
-        // Sin clave de Google Maps el mapa saldría en gris: se deja solo la dirección
-        if (!Ubicacion.hayClaveMaps(context)) return null;
-
         FrameLayout contenedor = v.findViewById(R.id.contenedorMapa);
         contenedor.setVisibility(View.VISIBLE);
 
-        // Modo liviano: una imagen del mapa, sin gestos, ideal dentro de una hoja que se arrastra
-        MapView mapa = new MapView(context, new GoogleMapOptions().liteMode(true).mapToolbarEnabled(false));
+        Ubicacion.prepararMapa(context);
+        MapView mapa = new MapView(context);
+        mapa.setTileSource(TileSourceFactory.MAPNIK);
+        mapa.setContentDescription("Mapa de dónde ocurrió: " + tvLugar.getText()
+                + ". Toca para abrirlo en una app de mapas.");
+        // Sin botones de zoom ni gestos: es una vista fija, así la hoja se arrastra sin mover el mapa
+        mapa.getZoomController().setVisibility(CustomZoomButtonsController.Visibility.NEVER);
+        mapa.setMultiTouchControls(false);
+        GeoPoint punto = new GeoPoint(lat, lng);
+        mapa.getController().setZoom(ZOOM_CALLE);
+        mapa.getController().setCenter(punto);
+
+        Marker pin = new Marker(mapa);
+        pin.setPosition(punto);
+        pin.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
+        pin.setTitle(m.titulo());
+        pin.setInfoWindow(null);
+        mapa.getOverlays().add(pin);
+        // En modo oscuro se invierten los colores del mapa para que no encandile
+        boolean oscuro = (context.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        if (oscuro) mapa.getOverlayManager().getTilesOverlay().setColorFilter(TilesOverlay.INVERT_COLORS);
+
+        // OpenStreetMap pide mostrar el crédito "© OpenStreetMap contributors";
+        // claro sobre el mapa oscuro y oscuro sobre el claro, para que se lea
+        CopyrightOverlay credito = new CopyrightOverlay(context);
+        credito.setTextColor(oscuro ? Color.WHITE : Color.BLACK);
+        mapa.getOverlays().add(credito);
+
+        tocarParaAbrir(mapa, lat, lng);
         contenedor.addView(mapa, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        mapa.onCreate(null);
-        mapa.getMapAsync(googleMap -> {
-            LatLng punto = new LatLng(lat, lng);
-            googleMap.addMarker(new MarkerOptions().position(punto).title(m.titulo()));
-            googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(punto, ZOOM_CALLE));
-            googleMap.setOnMapClickListener(p -> Ubicacion.abrirEnMapas(context, lat, lng));
-        });
         return mapa;
+    }
+
+    /** Un toque en el mapa lo abre en una app de mapas; arrastrar no lo mueve. */
+    @SuppressLint("ClickableViewAccessibility")
+    private static void tocarParaAbrir(MapView mapa, double lat, double lng) {
+        mapa.setOnTouchListener((vista, evento) -> {
+            if (evento.getAction() == MotionEvent.ACTION_UP) vista.performClick();
+            return true;
+        });
+        mapa.setOnClickListener(vista -> Ubicacion.abrirEnMapas(vista.getContext(), lat, lng));
     }
 }

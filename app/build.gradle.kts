@@ -1,5 +1,3 @@
-import java.util.Properties
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
@@ -19,14 +17,6 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
-        // Clave de Google Maps: se lee de local.properties (MAPS_API_KEY=...),
-        // que no se sube a Git. Sin clave la app funciona igual, pero el
-        // detalle de un movimiento no dibuja el mapa.
-        val local = Properties()
-        rootProject.file("local.properties").takeIf { it.exists() }
-            ?.inputStream()?.use { local.load(it) }
-        manifestPlaceholders["MAPS_API_KEY"] = local.getProperty("MAPS_API_KEY", "")
     }
 
     buildTypes {
@@ -47,8 +37,8 @@ dependencies {
     implementation(libs.firebase.database)
     implementation(libs.firebase.auth)
     implementation(libs.material)
-    implementation(libs.play.services.location)
-    implementation(libs.play.services.maps)
+    // Mapa del detalle de un movimiento: OpenStreetMap, sin Google Maps ni clave de API
+    implementation(libs.osmdroid)
     implementation(libs.work.runtime)
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)

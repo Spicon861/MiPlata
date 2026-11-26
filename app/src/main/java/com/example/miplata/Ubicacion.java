@@ -3,30 +3,36 @@ package com.example.miplata;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.location.Address;
 import android.location.Geocoder;
+import android.location.Location;
+import android.location.LocationManager;
 import android.net.Uri;
-import android.os.Bundle;
+import android.os.CancellationSignal;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 
 import androidx.annotation.Nullable;
 
-import com.google.android.gms.location.LocationServices;
-import com.google.android.gms.location.Priority;
-import com.google.android.gms.tasks.CancellationTokenSource;
+import org.osmdroid.config.Configuration;
+import org.osmdroid.config.IConfigurationProvider;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Dónde ocurrió un movimiento, como la ubicación que guarda una foto del celular.
  *
  * Se toma una sola vez al registrar el movimiento (no se sigue al usuario) y se
- * traduce a un nombre corto como "Cra. 7 #32-16, Bogotá".
+ * traduce a un nombre corto como "Cra. 7 #32-16, Bogotá". Usa solo lo que trae
+ * Android (LocationManager y Geocoder), sin servicios de Google; el mapa del
+ * detalle es de OpenStreetMap.
  */
 final class Ubicacion {
 
@@ -55,19 +61,50 @@ final class Ubicacion {
         return false;
     }
 
-    /** Pide la ubicación actual una sola vez. Llamar solo si tienePermiso(). */
+    /** Una ubicación de hace menos de esto se usa tal cual, sin esperar al GPS. */
+    private static final long RECIENTE_MS = 2 * 60 * 1000;
+
+    /**
+     * Pide la ubicación actual una sola vez. Llamar solo si tienePermiso().
+     * Primero por red (rápido, unos metros de error) y, si no responde, por GPS.
+     */
     @SuppressLint("MissingPermission")
     static void obtener(Context context, AlObtener alObtener) {
-        LocationServices.getFusedLocationProviderClient(context)
-                .getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY,
-                        new CancellationTokenSource().getToken())
-                .addOnCompleteListener(tarea -> {
-                    if (tarea.isSuccessful() && tarea.getResult() != null) {
-                        alObtener.listo(tarea.getResult().getLatitude(), tarea.getResult().getLongitude());
-                    } else {
-                        alObtener.listo(null, null);
-                    }
+        LocationManager lm = context.getSystemService(LocationManager.class);
+        List<String> proveedores = new ArrayList<>();
+        for (String p : new String[]{LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER}) {
+            if (lm.isProviderEnabled(p)) proveedores.add(p);
+        }
+        if (proveedores.isEmpty()) { // ubicación del teléfono apagada
+            alObtener.listo(null, null);
+            return;
+        }
+        for (String p : proveedores) {
+            Location ultima = lm.getLastKnownLocation(p);
+            if (ultima != null && edadMs(ultima) < RECIENTE_MS) {
+                alObtener.listo(ultima.getLatitude(), ultima.getLongitude());
+                return;
+            }
+        }
+        pedirActual(context, lm, proveedores, 0, alObtener);
+    }
+
+    @SuppressLint("MissingPermission")
+    private static void pedirActual(Context context, LocationManager lm, List<String> proveedores,
+                                    int indice, AlObtener alObtener) {
+        if (indice >= proveedores.size()) {
+            alObtener.listo(null, null);
+            return;
+        }
+        lm.getCurrentLocation(proveedores.get(indice), new CancellationSignal(),
+                context.getMainExecutor(), ubicacion -> {
+                    if (ubicacion != null) alObtener.listo(ubicacion.getLatitude(), ubicacion.getLongitude());
+                    else pedirActual(context, lm, proveedores, indice + 1, alObtener);
                 });
+    }
+
+    private static long edadMs(Location l) {
+        return (SystemClock.elapsedRealtimeNanos() - l.getElapsedRealtimeNanos()) / 1_000_000;
     }
 
     /** Busca el nombre del lugar (dirección y ciudad). Responde en el hilo principal. */
@@ -108,22 +145,34 @@ final class Ubicacion {
         return String.join(", ", partes);
     }
 
-    /** true si la app tiene clave de Google Maps para dibujar mapas. */
-    static boolean hayClaveMaps(Context context) {
-        try {
-            ApplicationInfo info = context.getPackageManager().getApplicationInfo(
-                    context.getPackageName(), PackageManager.GET_META_DATA);
-            Bundle meta = info.metaData;
-            String clave = meta == null ? null : meta.getString("com.google.android.geo.API_KEY");
-            return clave != null && !clave.trim().isEmpty();
-        } catch (PackageManager.NameNotFoundException e) {
-            return false;
-        }
+    /**
+     * Prepara OpenStreetMap (osmdroid) antes de dibujar un mapa: se identifica
+     * con el nombre de la app, como pide su política de uso, y guarda los mapas
+     * descargados en la caché de la app (no pide permiso de almacenamiento).
+     */
+    static void prepararMapa(Context context) {
+        IConfigurationProvider config = Configuration.getInstance();
+        // OpenStreetMap bloquea (error 403) las apps que no se identifican con un
+        // nombre propio; "com.example…" o el valor por defecto de osmdroid no sirven
+        config.setUserAgentValue("MiPlata/1.0 (Android; +https://github.com/Spicon861/MiPlata)");
+        File base = new File(context.getCacheDir(), "osmdroid");
+        config.setOsmdroidBasePath(base);
+        config.setOsmdroidTileCache(new File(base, "tiles"));
     }
 
-    /** Abre el punto en la app de Google Maps, o en el navegador si no está instalada. */
+    /**
+     * Abre el punto en la app de mapas que tenga el teléfono (la que el usuario
+     * elija); si no hay ninguna, lo muestra en OpenStreetMap en el navegador.
+     */
     static void abrirEnMapas(Context context, double lat, double lng) {
-        Uri uri = Uri.parse("https://www.google.com/maps/search/?api=1&query=" + lat + "," + lng);
-        context.startActivity(new Intent(Intent.ACTION_VIEW, uri));
+        String punto = String.format(Locale.ROOT, "%.6f,%.6f", lat, lng);
+        Intent mapa = new Intent(Intent.ACTION_VIEW, Uri.parse("geo:" + punto + "?q=" + punto));
+        try {
+            context.startActivity(Intent.createChooser(mapa, "Abrir con"));
+        } catch (ActivityNotFoundException sinApp) {
+            String web = String.format(Locale.ROOT,
+                    "https://www.openstreetmap.org/?mlat=%.6f&mlon=%.6f#map=17/%.6f/%.6f", lat, lng, lat, lng);
+            context.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(web)));
+        }
     }
 }

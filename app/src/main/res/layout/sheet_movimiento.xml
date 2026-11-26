@@ -125,7 +125,7 @@
             <TextView
                 android:id="@+id/btnAbrirMapa"
                 style="@style/Widget.MiPlata.Link"
-                android:text="Abrir en Maps"/>
+                android:text="Abrir en mapas"/>
 
         </LinearLayout>
 

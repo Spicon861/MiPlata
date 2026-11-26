@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Campo del diálogo "Cambiar nombre" (Configuración). -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:orientation="vertical"
     android:paddingHorizontal="@dimen/space_lg"
     android:paddingTop="@dimen/space_sm">
 
@@ -15,6 +16,7 @@
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etNombre"
+            android:imeOptions="actionDone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:importantForAutofill="no"
@@ -23,4 +25,13 @@
 
     </com.google.android.material.textfield.TextInputLayout>
 
-</FrameLayout>
+    <!-- Visible mientras se guarda el nombre -->
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/pbDialogo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_md"
+        android:indeterminate="true"
+        android:visibility="gone"/>
+
+</LinearLayout>

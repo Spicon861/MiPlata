@@ -30,6 +30,8 @@ public class InicioFragment extends Fragment {
     private boolean balanceVisible = true;
     private Datos.Suscripcion suscripcion;
     private long balance, ingresosMes, gastosMes, gastosSemana, gastosSemanaPasada;
+    /** Gasto de cada día de esta semana (lunes = 0), para el gráfico y su descripción hablada. */
+    private float[] gastosPorDiaSemana = new float[7];
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -87,6 +89,7 @@ public class InicioFragment extends Fragment {
 
     /** Se llama cada vez que cambian los datos del usuario (o entra/sale de la demo). */
     private void mostrar(Datos.Estado estado) {
+        vista.findViewById(R.id.pbCargaInicio).setVisibility(View.GONE);
         Demo.configurarAviso(vista, estado.demo);
 
         long inicioMes = Fechas.inicioMes(0);
@@ -159,6 +162,8 @@ public class InicioFragment extends Fragment {
         BarChart chart = vista.findViewById(R.id.weeklyBarChart);
         if (chart.getData() != null) {
             chart.getData().setDrawValues(balanceVisible);
+            chart.setContentDescription(describirSemana(gastosPorDiaSemana,
+                    Fechas.diaSemana(System.currentTimeMillis())));
             chart.invalidate();
         }
     }
@@ -197,12 +202,13 @@ public class InicioFragment extends Fragment {
         xAxis.setDrawGridLines(false);
         xAxis.setDrawAxisLine(false);
         xAxis.setGranularity(1f);
-        xAxis.setTextSize(12f);
+        xAxis.setTextSize(12f * Navegacion.escalaTexto(requireContext()));
         xAxis.setTextColor(requireContext().getColor(R.color.ink_secondary));
         // Los nombres de los días los pone mostrarGrafico() (resalta "Hoy")
     }
 
     private void mostrarGrafico(float[] gastosPorDia) {
+        gastosPorDiaSemana = gastosPorDia;
         ArrayList<BarEntry> entries = new ArrayList<>();
         for (int i = 0; i < 7; i++) entries.add(new BarEntry(i, gastosPorDia[i]));
 
@@ -215,7 +221,7 @@ public class InicioFragment extends Fragment {
 
         BarDataSet dataSet = new BarDataSet(entries, "Gastos diarios");
         dataSet.setColors(colores);
-        dataSet.setValueTextSize(11f);
+        dataSet.setValueTextSize(11f * Navegacion.escalaTexto(requireContext()));
         dataSet.setValueTextColor(requireContext().getColor(R.color.ink_secondary));
         dataSet.setValueFormatter(new ValueFormatter() {
             @Override
@@ -241,6 +247,20 @@ public class InicioFragment extends Fragment {
                 return index == hoy ? "Hoy" : dias[index];
             }
         });
+        chart.setContentDescription(describirSemana(gastosPorDia, hoy));
         chart.invalidate();
+    }
+
+    /** Lo que dice el lector de pantalla sobre el gráfico: el gasto de cada día hasta hoy. */
+    private String describirSemana(float[] gastosPorDia, int hoy) {
+        if (!balanceVisible) return "Gráfico de gastos de la semana (montos ocultos)";
+        String[] dias = {"lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"};
+        StringBuilder texto = new StringBuilder("Gráfico de gastos de la semana. ");
+        for (int i = 0; i <= hoy; i++) {
+            texto.append(i == hoy ? "Hoy" : Fechas.mayuscula(dias[i])).append(": ")
+                    .append(gastosPorDia[i] <= 0 ? "sin gastos" : Moneda.formatear((long) gastosPorDia[i]))
+                    .append(". ");
+        }
+        return texto.toString();
     }
 }

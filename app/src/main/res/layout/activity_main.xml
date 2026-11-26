@@ -52,6 +52,7 @@
 
             <EditText
                 android:id="@+id/etEmail"
+                android:imeOptions="actionNext"
                 style="@style/Widget.MiPlata.EditText"
                 android:autofillHints="emailAddress"
                 android:hint="nombre@ejemplo.com"
@@ -72,6 +73,7 @@
 
             <EditText
                 android:id="@+id/etPassword"
+                android:imeOptions="actionDone"
                 style="@style/Widget.MiPlata.EditText"
                 android:autofillHints="password"
                 android:hint="Tu contraseña"
@@ -95,11 +97,12 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
+            <!-- El check toma solo lo que necesita y el enlace el resto: con letra grande
+                 el enlace baja a dos líneas por espacios, sin partir "Recordarme" -->
             <CheckBox
                 android:id="@+id/cbRemember"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:minHeight="@dimen/touch_target"
                 android:checked="true"
                 android:text="Recordarme"
@@ -110,7 +113,11 @@
             <TextView
                 android:id="@+id/tvForgotPassword"
                 style="@style/Widget.MiPlata.Link"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/space_sm"
                 android:layout_marginEnd="-8dp"
+                android:gravity="end|center_vertical"
                 android:text="¿Olvidaste tu clave?"/>
 
         </LinearLayout>
@@ -119,6 +126,18 @@
             android:id="@+id/btnLogin"
             style="@style/Widget.MiPlata.Button.Primary"
             android:layout_marginTop="@dimen/space_lg">
+
+            <!-- Indicador de carga: visible solo mientras espera la respuesta -->
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/pbCargando"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_sm"
+                android:indeterminate="true"
+                android:visibility="gone"
+                app:indicatorColor="@color/white"
+                app:indicatorSize="20dp"
+                app:trackThickness="2dp"/>
 
             <TextView
                 android:id="@+id/tvBtnLogin"

@@ -2,6 +2,7 @@ package com.example.miplata;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.text.TextUtils;
 import android.util.Patterns;
 import android.widget.EditText;
@@ -37,6 +38,7 @@ public class RegisterActivity extends AppCompatActivity {
         tvBtnCrear = findViewById(R.id.tvBtnCrear);
 
         btnCreateAccount.setOnClickListener(v -> crearCuenta());
+        Navegacion.alPulsarListo(etConfirmPassword, this::crearCuenta);
         findViewById(R.id.tvGoToLogin).setOnClickListener(v -> finish());
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
     }
@@ -99,8 +101,9 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     private void setCargando(boolean cargando) {
+        // Deshabilitado se ve gris (bg_button_primary) y el círculo indica que está esperando
         btnCreateAccount.setEnabled(!cargando);
-        btnCreateAccount.setAlpha(cargando ? 0.6f : 1f);
+        findViewById(R.id.pbCargando).setVisibility(cargando ? View.VISIBLE : View.GONE);
         tvBtnCrear.setText(cargando ? "Creando cuenta…" : "Crear cuenta");
     }
 

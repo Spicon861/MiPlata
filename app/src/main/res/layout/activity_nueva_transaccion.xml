@@ -45,7 +45,8 @@
             <LinearLayout
                 android:id="@+id/segmentSwitcher"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
                 android:background="@drawable/bg_segment_track"
                 android:orientation="horizontal"
                 android:padding="@dimen/space_xs">
@@ -106,7 +107,13 @@
 
             </LinearLayout>
 
-            <!-- Monto: el signo y su color cambian con el tipo -->
+            <!-- Monto: el signo y su color cambian con el tipo. La etiqueta queda
+                 visible siempre (el "0" de ayuda desaparece al escribir) -->
+            <TextView
+                style="@style/Widget.MiPlata.InputLabel"
+                android:labelFor="@id/etAmount"
+                android:text="Monto"/>
+
             <LinearLayout
                 style="@style/Widget.MiPlata.Card"
                 android:layout_width="match_parent"
@@ -126,6 +133,7 @@
 
                 <EditText
                     android:id="@+id/etAmount"
+                    android:imeOptions="actionNext"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/space_sm"
@@ -339,14 +347,34 @@
                         android:importantForAccessibility="no"
                         app:tint="@color/neutral_icon"/>
 
-                    <EditText
-                        android:id="@+id/etNota"
-                        style="@style/Widget.MiPlata.EditText"
-                        android:layout_height="@dimen/touch_target"
+                    <!-- Etiqueta fija encima del campo: no desaparece al escribir -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
                         android:layout_marginStart="@dimen/space_md"
-                        android:hint="Nota (opcional)"
-                        android:importantForAutofill="no"
-                        android:inputType="textCapSentences"/>
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:labelFor="@id/etNota"
+                            android:text="Nota (opcional)"
+                            android:textAppearance="@style/TextAppearance.MiPlata.Caption"/>
+
+                        <EditText
+                            android:id="@+id/etNota"
+                            android:imeOptions="actionDone"
+                            style="@style/Widget.MiPlata.EditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0"
+                            android:minHeight="@dimen/touch_target"
+                            android:hint="Ej: almuerzo"
+                            android:importantForAutofill="no"
+                            android:inputType="textCapSentences"/>
+
+                    </LinearLayout>
 
                     <ImageButton
                         android:id="@+id/btnAdjuntar"

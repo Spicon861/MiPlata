@@ -2,6 +2,7 @@ package com.example.miplata;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.util.Patterns;
@@ -47,6 +48,7 @@ public class MainActivity extends AppCompatActivity {
         cbRemember = findViewById(R.id.cbRemember);
 
         btnLogin.setOnClickListener(v -> iniciarSesion());
+        Navegacion.alPulsarListo(etPassword, this::iniciarSesion);
 
         findViewById(R.id.tvForgotPassword).setOnClickListener(v ->
                 startActivity(new Intent(this, ForgotPasswordActivity.class)));
@@ -99,8 +101,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setCargando(boolean cargando) {
+        // Deshabilitado se ve gris (bg_button_primary) y el círculo indica que está esperando
         btnLogin.setEnabled(!cargando);
-        btnLogin.setAlpha(cargando ? 0.6f : 1f);
+        findViewById(R.id.pbCargando).setVisibility(cargando ? View.VISIBLE : View.GONE);
         tvBtnLogin.setText(cargando ? "Ingresando…" : "Iniciar sesión");
     }
 

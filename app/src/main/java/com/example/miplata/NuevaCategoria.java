@@ -59,6 +59,7 @@ final class NuevaCategoria {
                 .setNegativeButton("Cancelar", null)
                 .setPositiveButton("Crear", null) // se maneja abajo para no cerrar si hay error
                 .show();
+        Navegacion.alPulsarListo(et, () -> dialogo.getButton(AlertDialog.BUTTON_POSITIVE).performClick());
         dialogo.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(b -> {
             String nombre = et.getText() == null ? "" : et.getText().toString().trim();
             if (nombre.isEmpty()) {

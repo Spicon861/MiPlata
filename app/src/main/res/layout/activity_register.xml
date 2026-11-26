@@ -59,6 +59,7 @@
 
                 <EditText
                     android:id="@+id/etName"
+                    android:imeOptions="actionNext"
                     style="@style/Widget.MiPlata.EditText"
                     android:autofillHints="name"
                     android:hint="Tu nombre"
@@ -79,6 +80,7 @@
 
                 <EditText
                     android:id="@+id/etRegisterEmail"
+                    android:imeOptions="actionNext"
                     style="@style/Widget.MiPlata.EditText"
                     android:autofillHints="emailAddress"
                     android:hint="nombre@ejemplo.com"
@@ -99,6 +101,7 @@
 
                 <EditText
                     android:id="@+id/etRegisterPassword"
+                    android:imeOptions="actionNext"
                     style="@style/Widget.MiPlata.EditText"
                     android:autofillHints="newPassword"
                     android:hint="Mínimo 6 caracteres"
@@ -119,6 +122,7 @@
 
                 <EditText
                     android:id="@+id/etConfirmPassword"
+                    android:imeOptions="actionDone"
                     style="@style/Widget.MiPlata.EditText"
                     android:autofillHints="newPassword"
                     android:hint="Repite la contraseña"
@@ -130,6 +134,18 @@
                 android:id="@+id/btnCreateAccount"
                 style="@style/Widget.MiPlata.Button.Primary"
                 android:layout_marginTop="@dimen/space_lg">
+
+                <!-- Indicador de carga: visible solo mientras espera la respuesta -->
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/pbCargando"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/space_sm"
+                    android:indeterminate="true"
+                    android:visibility="gone"
+                    app:indicatorColor="@color/white"
+                    app:indicatorSize="20dp"
+                    app:trackThickness="2dp"/>
 
                 <TextView
                     android:id="@+id/tvBtnCrear"

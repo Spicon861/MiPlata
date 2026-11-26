@@ -65,7 +65,8 @@
                     <TextView
                         android:id="@+id/tvBadgePagos"
                         android:layout_width="wrap_content"
-                        android:layout_height="18dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="18dp"
                         android:minWidth="18dp"
                         android:layout_gravity="top|end"
                         android:layout_marginTop="6dp"
@@ -100,6 +101,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_sm"
                 android:layout_marginHorizontal="0dp"/>
+
+            <!-- Visible hasta que llegan los datos del usuario -->
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/pbCargaInicio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:indeterminate="true"
+                android:contentDescription="Cargando tus datos"/>
 
             <!-- Tarjeta de balance -->
             <LinearLayout
@@ -308,7 +318,7 @@
                     style="@style/Widget.MiPlata.IconButton"
                     android:src="@drawable/ic_arrow_forward"
                     android:contentDescription="Ver todos los movimientos"
-                    app:tint="@color/brand_primary"/>
+                    app:tint="@color/brand_text"/>
 
             </LinearLayout>
 

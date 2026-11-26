@@ -3,6 +3,7 @@ package com.example.miplata;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -11,6 +12,28 @@ import android.widget.TextView;
 final class Navegacion {
 
     private Navegacion() {}
+
+    /**
+     * El botón "Listo" del teclado en el último campo de un formulario hace lo
+     * mismo que el botón principal (guardar, iniciar sesión…), sin tener que
+     * cerrar el teclado y buscarlo.
+     */
+    static void alPulsarListo(TextView campo, Runnable accion) {
+        campo.setOnEditorActionListener((v, idAccion, evento) -> {
+            if (idAccion != EditorInfo.IME_ACTION_DONE) return false;
+            accion.run();
+            return true;
+        });
+    }
+
+    /**
+     * Factor de la letra del sistema (1.0 = normal, 1.3 = grande…). Los gráficos
+     * (MPAndroidChart) miden su texto en dp, así que se multiplica por esto para
+     * que crezcan igual que el resto de textos de la app.
+     */
+    static float escalaTexto(android.content.Context context) {
+        return context.getResources().getConfiguration().fontScale;
+    }
 
     /** Crea un estado vacío (item_vacio.xml) con ícono, título y texto. */
     static View crearVacio(ViewGroup padre, int icono, String titulo, String texto) {

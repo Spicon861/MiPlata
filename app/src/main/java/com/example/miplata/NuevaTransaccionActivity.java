@@ -136,6 +136,7 @@ public class NuevaTransaccionActivity extends AppCompatActivity {
                 Toast.makeText(this, "Disponible en una próxima versión", Toast.LENGTH_SHORT).show());
 
         findViewById(R.id.btnGuardar).setOnClickListener(v -> guardar());
+        Navegacion.alPulsarListo(etNota, this::guardar);
 
         editandoId = getIntent().getStringExtra(EXTRA_ID);
         if (editandoId != null) {
@@ -338,6 +339,8 @@ public class NuevaTransaccionActivity extends AppCompatActivity {
                 lat, lng, lugar);
 
         if (editandoId != null) {
+            // Deshabilitado: un segundo toque no guarda el movimiento dos veces
+            findViewById(R.id.btnGuardar).setEnabled(false);
             Datos.actualizarMovimiento(editandoId, m);
             Toast.makeText(this, "Cambios guardados", Toast.LENGTH_SHORT).show();
             finish();
@@ -353,6 +356,8 @@ public class NuevaTransaccionActivity extends AppCompatActivity {
     }
 
     private void registrar(Movimiento m) {
+        // Deshabilitado: un segundo toque no guarda el movimiento dos veces
+        findViewById(R.id.btnGuardar).setEnabled(false);
         Datos.guardarMovimiento(m);
         Toast.makeText(this, "Guardado: " + Moneda.conSigno(m.monto) + " en " + m.categoria,
                 Toast.LENGTH_SHORT).show();

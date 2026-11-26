@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo de MiPlata en vector (antes era un PNG): tres barras blancas sobre el verde de marca. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="640"
+    android:viewportHeight="640">
+    <path
+        android:fillColor="@color/brand_primary"
+        android:pathData="M128,0H512A128,128 0,0 1,640 128V512A128,128 0,0 1,512 640H128A128,128 0,0 1,0 512V128A128,128 0,0 1,128 0Z"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M118,489V185A30,30 0,0 1,148 155H190A30,30 0,0 1,220 185V489Z M269,489V308A30,30 0,0 1,299 278H341A30,30 0,0 1,371 308V489Z M420,489V185A30,30 0,0 1,450 155H492A30,30 0,0 1,522 185V489Z"/>
+</vector>

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba de usuarios MiPlata</title>
+<style>
+  :root {
+    --verde: #008556; --verde-claro: #e6f4ee; --texto: #0f172a; --gris: #566478;
+    --borde: #d6dde8; --fondo: #f8f9ff; --tarjeta: #ffffff; --rojo: #b91c1c; --ambar: #92400e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --verde: #34d399; --verde-claro: #0b3b2c; --texto: #e2e8f0; --gris: #a3b1c4;
+      --borde: #334155; --fondo: #0b1220; --tarjeta: #172033; --rojo: #f87171; --ambar: #fbbf24;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--fondo); color: var(--texto); line-height: 1.5; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 32px 0 8px; }
+  p.sub { color: var(--gris); margin: 0 0 16px; }
+  .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px; padding: 16px; margin: 12px 0; }
+  ol, ul { padding-left: 20px; }
+  label { font-size: .9rem; }
+  input[type=text], input[type=number] { width: 100%; padding: 8px 10px; border: 1px solid var(--borde);
+         border-radius: 8px; background: var(--fondo); color: var(--texto); font: inherit; min-height: 44px; }
+  .tabla-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .9rem; }
+  th, td { border: 1px solid var(--borde); padding: 6px 8px; text-align: center; vertical-align: middle; }
+  th { background: var(--verde-claro); }
+  td.preg { text-align: left; min-width: 260px; }
+  select { min-height: 40px; min-width: 56px; font: inherit; background: var(--fondo); color: var(--texto);
+           border: 1px solid var(--borde); border-radius: 6px; }
+  .resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .dato { background: var(--verde-claro); border-radius: 12px; padding: 14px; }
+  .dato b { display: block; font-size: 1.6rem; }
+  .ok { color: var(--verde); font-weight: 700; }
+  .no { color: var(--rojo); font-weight: 700; }
+  button { font: inherit; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 0;
+           background: var(--verde); color: #fff; cursor: pointer; }
+  button.sec { background: transparent; color: var(--texto); border: 1px solid var(--borde); }
+  .acciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  @media print { .acciones, .no-print { display: none; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Prueba de usuarios de MiPlata</h1>
+  <p class="sub">Puntos 08 (tasa de éxito) y 14 (encuesta SUS) de la auditoría. Hazla con 3 a 5 personas que no hayan usado la app.
+    Lo que escribas aquí se guarda en este navegador; al terminar usa “Imprimir / PDF” para adjuntarlo como evidencia.</p>
+
+  <h2>1. Antes de empezar (2 minutos por persona)</h2>
+  <div class="tarjeta">
+    <ol>
+      <li>Abre MiPlata en el celular con una cuenta de prueba (no la tuya) y sal de la demo si está activa.</li>
+      <li>Dile a la persona: <em>“Estamos probando la app, no a ti. Piensa en voz alta. No te puedo ayudar mientras lo haces.”</em></li>
+      <li>Lee la tarea en voz alta, activa el cronómetro y <b>no ayudes</b>. Si la persona se rinde o pide ayuda, la tarea cuenta como “No”.</li>
+    </ol>
+  </div>
+
+  <h2>2. Tareas</h2>
+  <div class="tarjeta">
+    <ol>
+      <li><b>Tarea principal:</b> “Registra que hoy gastaste $25.000 en transporte.”</li>
+      <li>“Busca cuánto has gastado este mes.”</li>
+      <li>“Programa el pago del arriendo de $900.000 para el día 5 de cada mes.”</li>
+    </ol>
+    <p class="sub">El punto 08 se calcula con la tarea principal. Las otras dos sirven para que la encuesta SUS refleje toda la app.</p>
+  </div>
+
+  <h2>3. Resultados por persona</h2>
+  <div class="tarjeta tabla-wrap">
+    <table id="tablaTareas">
+      <thead>
+        <tr><th>Persona</th><th>Tarea 1 sin ayuda</th><th>Tiempo (s)</th><th>Toques</th><th>Tarea 2 sin ayuda</th><th>Tarea 3 sin ayuda</th><th>Comentarios</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h2>4. Encuesta SUS (al final de la prueba)</h2>
+  <div class="tarjeta">
+    <p class="sub">Cada persona responde de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo). Lee las preguntas tal cual; no las expliques.</p>
+    <div class="tabla-wrap">
+      <table id="tablaSus">
+        <thead><tr><th>Pregunta</th></tr></thead>
+        <tbody></tbody>
+        <tfoot><tr><th>Puntaje SUS (0 a 100)</th></tr></tfoot>
+      </table>
+    </div>
+  </div>
+
+  <h2>5. Resumen para la auditoría</h2>
+  <div class="resumen">
+    <div class="dato">Tasa de éxito (tarea 1)<b id="tasa">–</b><span id="tasaNota"></span></div>
+    <div class="dato">Tiempo promedio<b id="tiempo">–</b><span>tarea 1</span></div>
+    <div class="dato">Puntaje SUS promedio<b id="sus">–</b><span id="susNota"></span></div>
+  </div>
+  <div class="tarjeta">
+    <b>Texto para pegar en la auditoría:</b>
+    <p id="textoAuditoria" class="sub">Completa la tabla para generar el texto.</p>
+  </div>
+
+  <div class="acciones no-print">
+    <button type="button" onclick="window.print()">Imprimir / PDF</button>
+    <button type="button" class="sec" onclick="agregarPersona()">Agregar persona</button>
+    <button type="button" class="sec" onclick="borrarTodo()">Borrar todo</button>
+  </div>
+</main>
+
+<script>
+  // Las 10 preguntas del System Usability Scale (Brooke, 1996), traducción al español
+  const PREGUNTAS = [
+    "Creo que me gustaría usar esta app con frecuencia.",
+    "Encontré la app innecesariamente complicada.",
+    "Pensé que la app era fácil de usar.",
+    "Creo que necesitaría ayuda de una persona técnica para poder usar esta app.",
+    "Las funciones de la app están bien integradas.",
+    "Pensé que había demasiada inconsistencia en la app.",
+    "Imagino que la mayoría de las personas aprendería a usar esta app muy rápido.",
+    "Encontré la app muy difícil de usar.",
+    "Me sentí muy seguro(a) usando la app.",
+    "Necesité aprender muchas cosas antes de poder usar la app."
+  ];
+  const CLAVE = "miplata-prueba-usuarios";
+  let datos = cargar();
+
+  function cargar() {
+    try {
+      const guardado = JSON.parse(localStorage.getItem(CLAVE));
+      if (guardado && Array.isArray(guardado.personas)) return guardado;
+    } catch (e) {}
+    return { personas: [1, 2, 3, 4, 5].map(n => nuevaPersona(n)) };
+  }
+  function nuevaPersona(n) {
+    return { nombre: "Persona " + n, t1: "", tiempo: "", toques: "", t2: "", t3: "", comentario: "", sus: Array(10).fill("") };
+  }
+  function guardar() {
+    try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch (e) {}
+  }
+
+  function selectorSiNo(valor, alCambiar) {
+    const s = document.createElement("select");
+    [["", "–"], ["si", "Sí"], ["no", "No"]].forEach(([v, t]) => s.add(new Option(t, v, false, v === valor)));
+    s.onchange = () => alCambiar(s.value);
+    return s;
+  }
+  function campo(tipo, valor, alCambiar) {
+    const i = document.createElement("input");
+    i.type = tipo; i.value = valor; if (tipo === "number") i.min = 0;
+    i.oninput = () => alCambiar(i.value);
+    return i;
+  }
+
+  function dibujar() {
+    const cuerpo = document.querySelector("#tablaTareas tbody");
+    cuerpo.innerHTML = "";
+    datos.personas.forEach(p => {
+      const fila = cuerpo.insertRow();
+      const celdas = [
+        campo("text", p.nombre, v => { p.nombre = v; cambio(true); }),
+        selectorSiNo(p.t1, v => { p.t1 = v; cambio(); }),
+        campo("number", p.tiempo, v => { p.tiempo = v; cambio(); }),
+        campo("number", p.toques, v => { p.toques = v; cambio(); }),
+        selectorSiNo(p.t2, v => { p.t2 = v; cambio(); }),
+        selectorSiNo(p.t3, v => { p.t3 = v; cambio(); }),
+        campo("text", p.comentario, v => { p.comentario = v; cambio(); })
+      ];
+      celdas.forEach(el => fila.insertCell().appendChild(el));
+    });
+
+    const cabecera = document.querySelector("#tablaSus thead tr");
+    cabecera.innerHTML = "<th>Pregunta</th>";
+    datos.personas.forEach(p => { const th = document.createElement("th"); th.textContent = p.nombre; cabecera.appendChild(th); });
+
+    const cuerpoSus = document.querySelector("#tablaSus tbody");
+    cuerpoSus.innerHTML = "";
+    PREGUNTAS.forEach((texto, i) => {
+      const fila = cuerpoSus.insertRow();
+      const c = fila.insertCell(); c.className = "preg"; c.textContent = (i + 1) + ". " + texto;
+      datos.personas.forEach(p => {
+        const s = document.createElement("select");
+        s.setAttribute("aria-label", p.nombre + ", pregunta " + (i + 1));
+        [["", "–"], ["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"]]
+          .forEach(([v, t]) => s.add(new Option(t, v, false, v === p.sus[i])));
+        s.onchange = () => { p.sus[i] = s.value; cambio(); };
+        fila.insertCell().appendChild(s);
+      });
+    });
+    calcular();
+  }
+
+  // Puntaje SUS: impares (1,3,5,7,9) aportan respuesta-1, pares aportan 5-respuesta; la suma × 2.5
+  function puntajeSus(respuestas) {
+    if (respuestas.some(r => r === "")) return null;
+    const suma = respuestas.reduce((t, r, i) => t + (i % 2 === 0 ? Number(r) - 1 : 5 - Number(r)), 0);
+    return suma * 2.5;
+  }
+
+  function calcular() {
+    const pie = document.querySelector("#tablaSus tfoot tr");
+    pie.innerHTML = "<th>Puntaje SUS (0 a 100)</th>";
+    const puntajes = [];
+    datos.personas.forEach(p => {
+      const valor = puntajeSus(p.sus);
+      if (valor !== null) puntajes.push(valor);
+      const th = document.createElement("th"); th.textContent = valor === null ? "–" : valor.toFixed(1); pie.appendChild(th);
+    });
+
+    const evaluadas = datos.personas.filter(p => p.t1 !== "");
+    const exitos = evaluadas.filter(p => p.t1 === "si").length;
+    const tiempos = datos.personas.filter(p => p.t1 === "si" && p.tiempo !== "").map(p => Number(p.tiempo));
+    const tasa = evaluadas.length ? exitos * 100 / evaluadas.length : null;
+    const tiempo = tiempos.length ? tiempos.reduce((a, b) => a + b, 0) / tiempos.length : null;
+    const sus = puntajes.length ? puntajes.reduce((a, b) => a + b, 0) / puntajes.length : null;
+
+    document.getElementById("tasa").textContent = tasa === null ? "–" : `${exitos}/${evaluadas.length} = ${Math.round(tasa)}%`;
+    document.getElementById("tasaNota").innerHTML = tasa === null ? "" : (tasa >= 85 ? '<span class="ok">Cumple (meta ≥ 85%)</span>' : '<span class="no">No cumple (meta ≥ 85%)</span>');
+    document.getElementById("tiempo").textContent = tiempo === null ? "–" : Math.round(tiempo) + " s";
+    document.getElementById("sus").textContent = sus === null ? "–" : sus.toFixed(1);
+    document.getElementById("susNota").innerHTML = sus === null ? "" : (sus >= 68 ? '<span class="ok">Cumple (meta ≥ 68)</span>' : '<span class="no">No cumple (meta ≥ 68)</span>');
+
+    const partes = [];
+    if (tasa !== null) partes.push(`Ítem 08: ${exitos} de ${evaluadas.length} personas registraron un gasto sin ayuda (${Math.round(tasa)}%, meta ≥ 85%)` + (tiempo !== null ? `, en ${Math.round(tiempo)} s en promedio.` : "."));
+    if (sus !== null) partes.push(`Ítem 14: puntaje SUS promedio de ${sus.toFixed(1)}/100 con ${puntajes.length} personas (meta ≥ 68).`);
+    document.getElementById("textoAuditoria").textContent = partes.length ? partes.join(" ") : "Completa la tabla para generar el texto.";
+  }
+
+  function cambio(redibujar) { guardar(); if (redibujar) dibujar(); else calcular(); }
+  function agregarPersona() { datos.personas.push(nuevaPersona(datos.personas.length + 1)); guardar(); dibujar(); }
+  function borrarTodo() {
+    if (!confirm("¿Borrar todos los resultados de la prueba?")) return;
+    datos = { personas: [1, 2, 3, 4, 5].map(n => nuevaPersona(n)) }; guardar(); dibujar();
+  }
+  dibujar();
+</script>
+</body>
+</html>

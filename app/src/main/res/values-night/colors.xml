@@ -8,7 +8,8 @@
     <color name="surface_input">#1E293B</color>
     <color name="ink_primary">#E2E8F0</color>
     <color name="ink_secondary">#94A3B8</color>
-    <color name="ink_muted">#64748B</color>
+    <!-- >= 4.6:1 sobre tarjetas y chips oscuros (antes #64748B daba 2.8:1) -->
+    <color name="ink_muted">#8B9AB0</color>
     <color name="border_input">#334155</color>
 
     <color name="brand_text">#34D399</color>

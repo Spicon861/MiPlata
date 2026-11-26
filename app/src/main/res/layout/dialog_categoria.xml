@@ -17,6 +17,7 @@
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etNombre"
+            android:imeOptions="actionDone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:importantForAutofill="no"

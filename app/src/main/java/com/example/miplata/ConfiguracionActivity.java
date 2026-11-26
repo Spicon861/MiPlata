@@ -138,6 +138,7 @@ public class ConfiguracionActivity extends AppCompatActivity {
                 .setNegativeButton("Cancelar", null)
                 .setPositiveButton("Guardar", null) // se maneja abajo para no cerrar si hay error
                 .show();
+        Navegacion.alPulsarListo(et, () -> dialogo.getButton(AlertDialog.BUTTON_POSITIVE).performClick());
         dialogo.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(b -> {
             String nombre = et.getText() == null ? "" : et.getText().toString().trim();
             if (nombre.isEmpty()) {
@@ -145,6 +146,7 @@ public class ConfiguracionActivity extends AppCompatActivity {
                 return;
             }
             b.setEnabled(false);
+            campos.findViewById(R.id.pbDialogo).setVisibility(View.VISIBLE);
             Sesion.cambiarNombre(nombre).addOnCompleteListener(this, tarea -> {
                 if (tarea.isSuccessful()) {
                     dialogo.dismiss();
@@ -152,6 +154,7 @@ public class ConfiguracionActivity extends AppCompatActivity {
                     Toast.makeText(this, "Nombre actualizado", Toast.LENGTH_SHORT).show();
                 } else {
                     b.setEnabled(true);
+                    campos.findViewById(R.id.pbDialogo).setVisibility(View.GONE);
                     til.setError(Sesion.mensajeError(tarea.getException()));
                 }
             });
@@ -170,6 +173,8 @@ public class ConfiguracionActivity extends AppCompatActivity {
                 .setNegativeButton("Cancelar", null)
                 .setPositiveButton("Cambiar", null)
                 .show();
+        Navegacion.alPulsarListo(tilConfirmar.getEditText(),
+                () -> dialogo.getButton(AlertDialog.BUTTON_POSITIVE).performClick());
         dialogo.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(b -> {
             String actual = texto(tilActual);
             String nueva = texto(tilNueva);
@@ -196,6 +201,7 @@ public class ConfiguracionActivity extends AppCompatActivity {
             }
 
             b.setEnabled(false);
+            campos.findViewById(R.id.pbDialogo).setVisibility(View.VISIBLE);
             Sesion.cambiarContrasena(actual, nueva).addOnCompleteListener(this, tarea -> {
                 if (tarea.isSuccessful()) {
                     dialogo.dismiss();
@@ -203,6 +209,7 @@ public class ConfiguracionActivity extends AppCompatActivity {
                     return;
                 }
                 b.setEnabled(true);
+                campos.findViewById(R.id.pbDialogo).setVisibility(View.GONE);
                 String error = Sesion.mensajeError(tarea.getException());
                 if (tarea.getException() instanceof Sesion.ContrasenaActualIncorrecta) tilActual.setError(error);
                 else tilNueva.setError(error);

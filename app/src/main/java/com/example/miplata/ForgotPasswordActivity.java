@@ -1,6 +1,7 @@
 package com.example.miplata;
 
 import android.os.Bundle;
+import android.view.View;
 import android.text.TextUtils;
 import android.util.Patterns;
 import android.widget.EditText;
@@ -29,6 +30,7 @@ public class ForgotPasswordActivity extends AppCompatActivity {
         tvBtnEnviar = findViewById(R.id.tvBtnEnviar);
 
         btnSendRecovery.setOnClickListener(v -> enviarEnlace());
+        Navegacion.alPulsarListo(etRecoveryEmail, this::enviarEnlace);
         findViewById(R.id.tvBackToLogin).setOnClickListener(v -> finish());
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
     }
@@ -62,8 +64,9 @@ public class ForgotPasswordActivity extends AppCompatActivity {
     }
 
     private void setCargando(boolean cargando) {
+        // Deshabilitado se ve gris (bg_button_primary) y el círculo indica que está esperando
         btnSendRecovery.setEnabled(!cargando);
-        btnSendRecovery.setAlpha(cargando ? 0.6f : 1f);
+        findViewById(R.id.pbCargando).setVisibility(cargando ? View.VISIBLE : View.GONE);
         tvBtnEnviar.setText(cargando ? "Enviando…" : "Enviar enlace");
     }
 }

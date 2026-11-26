@@ -86,6 +86,7 @@ public class NuevoPagoActivity extends AppCompatActivity {
         findViewById(R.id.btnClose).setOnClickListener(v -> finish());
         findViewById(R.id.filaFecha).setOnClickListener(v -> elegirFecha());
         findViewById(R.id.btnGuardar).setOnClickListener(v -> guardar());
+        Navegacion.alPulsarListo(etNombre, this::guardar);
 
         Intent datos = getIntent();
         editandoId = datos.getStringExtra(EXTRA_ID);
@@ -191,6 +192,8 @@ public class NuevoPagoActivity extends AppCompatActivity {
                 cuentas.isEmpty() ? "" : cuentas.get(spinnerCuenta.getSelectedItemPosition()),
                 vence, frecuencia, false, ultimoPago);
         p.id = editandoId;
+        // Deshabilitado: un segundo toque no crea el pago dos veces
+        findViewById(R.id.btnGuardar).setEnabled(false);
         Datos.guardarPago(p);
         Toast.makeText(this, editandoId == null ? "Pago programado" : "Cambios guardados",
                 Toast.LENGTH_SHORT).show();

@@ -10,7 +10,9 @@
     <color name="white">#FFFFFFFF</color>
 
     <!-- Colores de marca MiPlata -->
-    <color name="brand_primary">#00B074</color>
+    <!-- Accesibilidad (WCAG 1.4.3): con texto blanco encima da 4.68:1. El tono
+         anterior (#00B074) daba 2.81:1 y no cumplía en botones y chips. -->
+    <color name="brand_primary">#008556</color>
     <color name="brand_hover">#009763</color>
     <!-- Verde de marca para TEXTO (enlaces, etiquetas): brand_primary no
          tiene contraste suficiente sobre blanco para leerse como texto -->
@@ -20,8 +22,10 @@
     <color name="surface_card">#FFFFFF</color>
     <color name="surface_input">#F1F4F9</color>
     <color name="ink_primary">#0F172A</color>
-    <color name="ink_secondary">#64748B</color>
-    <color name="ink_muted">#94A3B8</color>
+    <!-- Grises de texto con contraste >= 4.5:1 sobre todos los fondos claros de la app
+         (antes #64748B daba 4.08:1 en chips y #94A3B8 2.33:1 en el buscador) -->
+    <color name="ink_secondary">#566478</color>
+    <color name="ink_muted">#5B6B80</color>
     <color name="border_input">#E2E8F0</color>
 
     <!-- Colores de marca MiPlata nuevos -->

@@ -116,7 +116,7 @@ public class AnalisisFragment extends Fragment {
         chart.getLegend().setEnabled(false);
         chart.setRotationEnabled(false);
         chart.setTouchEnabled(false);
-        chart.setCenterTextSize(16f);
+        chart.setCenterTextSize(16f * Navegacion.escalaTexto(requireContext()));
         chart.setCenterTextColor(requireContext().getColor(R.color.expense));
     }
 
@@ -165,6 +165,14 @@ public class AnalisisFragment extends Fragment {
         dataSet.setSliceSpace(2f);
         chart.setData(new PieData(dataSet));
         chart.setCenterText("Total gastos\n" + Moneda.formatear(total));
+        // Lo que dice el lector de pantalla: total y cada categoría con su porcentaje
+        StringBuilder descripcion = new StringBuilder("Gráfico de gastos por categoría. Total "
+                + Moneda.formatear(total) + ". ");
+        for (Map.Entry<String, Long> e : orden) {
+            descripcion.append(e.getKey()).append(": ").append(Math.round(e.getValue() * 100.0 / total))
+                    .append(" por ciento, ").append(Moneda.formatear(e.getValue())).append(". ");
+        }
+        chart.setContentDescription(descripcion);
         chart.invalidate();
     }
 

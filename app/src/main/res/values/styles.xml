@@ -93,7 +93,9 @@
     <!-- Campo de formulario: contenedor + ícono + EditText -->
     <style name="Widget.MiPlata.InputField" parent="">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">56dp</item>
+        <!-- Alto mínimo (no fijo) para que crezca con la letra grande del sistema -->
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
         <item name="android:orientation">horizontal</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:background">@drawable/bg_input_field</item>
@@ -129,7 +131,10 @@
     <!-- Botón principal verde (contenedor; dentro va un TextView ButtonText) -->
     <style name="Widget.MiPlata.Button.Primary" parent="">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">56dp</item>
+        <!-- Alto mínimo (no fijo) para que crezca con la letra grande del sistema -->
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingVertical">@dimen/space_sm</item>
         <item name="android:orientation">horizontal</item>
         <item name="android:gravity">center</item>
         <item name="android:background">@drawable/bg_button_primary</item>
@@ -146,7 +151,9 @@
     <!-- Botón compacto dentro de una tarjeta ("Pagar") -->
     <style name="Widget.MiPlata.Button.Small" parent="">
         <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">40dp</item>
+        <!-- Área táctil mínima de 48dp (WCAG 2.5.8) -->
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
         <item name="android:gravity">center</item>
         <item name="android:paddingHorizontal">@dimen/space_md</item>
         <item name="android:background">@drawable/bg_chip_primary</item>
@@ -180,11 +187,15 @@
     <!-- Chip de filtro (se marca con setSelected(true)) -->
     <style name="Widget.MiPlata.Chip" parent="">
         <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">40dp</item>
+        <!-- Área táctil mínima de 48dp (WCAG 2.5.8) -->
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
         <item name="android:layout_marginEnd">@dimen/space_sm</item>
         <item name="android:gravity">center</item>
         <item name="android:paddingHorizontal">@dimen/space_md</item>
         <item name="android:background">@drawable/bg_chip</item>
+        <!-- Resaltado al tocar y al recibir el foco con teclado o TalkBack -->
+        <item name="android:foreground">?attr/selectableItemBackground</item>
         <item name="android:textAppearance">@style/TextAppearance.MiPlata.Label</item>
         <item name="android:textColor">@color/chip_text</item>
         <item name="android:clickable">true</item>
@@ -251,6 +262,8 @@
         <item name="android:paddingHorizontal">@dimen/space_xs</item>
         <item name="android:paddingVertical">@dimen/space_md</item>
         <item name="android:background">@drawable/bg_card_white</item>
+        <!-- Resaltado al tocar y al recibir el foco con teclado o TalkBack -->
+        <item name="android:foreground">?attr/selectableItemBackground</item>
     </style>
 
     <!-- Nombre de la categoría: siempre 2 líneas para que las tarjetas midan igual -->

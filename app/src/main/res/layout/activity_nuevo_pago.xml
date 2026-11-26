@@ -41,7 +41,12 @@
             android:paddingHorizontal="@dimen/screen_padding"
             android:paddingBottom="@dimen/space_md">
 
-            <!-- Monto -->
+            <!-- Monto (etiqueta siempre visible) -->
+            <TextView
+                style="@style/Widget.MiPlata.InputLabel"
+                android:labelFor="@id/etAmount"
+                android:text="Monto"/>
+
             <LinearLayout
                 style="@style/Widget.MiPlata.Card"
                 android:layout_width="match_parent"
@@ -59,6 +64,7 @@
 
                 <EditText
                     android:id="@+id/etAmount"
+                    android:imeOptions="actionNext"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/space_sm"
@@ -88,6 +94,7 @@
 
                 <EditText
                     android:id="@+id/etNombre"
+                    android:imeOptions="actionDone"
                     style="@style/Widget.MiPlata.EditText"
                     android:hint="Ej: Arriendo, Internet, Netflix"
                     android:importantForAutofill="no"

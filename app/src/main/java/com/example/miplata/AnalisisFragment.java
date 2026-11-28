@@ -39,6 +39,8 @@ public class AnalisisFragment extends Fragment {
     private static final long DEMO_META_TOTAL = 3_000_000;
 
     private Datos.Suscripcion suscripcion;
+    /** Animación de las barras hasta que llegan los datos la primera vez. */
+    private Cargando cargando;
     private Datos.Estado estado;
     private int periodo = MES;
 
@@ -52,6 +54,8 @@ public class AnalisisFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        cargando = new Cargando(view);
+        cargando.mostrar();
         vista = view;
         view.findViewById(R.id.btnExportar).setOnClickListener(v -> Toast.makeText(requireContext(),
                 "Disponible en una próxima versión", Toast.LENGTH_SHORT).show());
@@ -84,6 +88,7 @@ public class AnalisisFragment extends Fragment {
     }
 
     private void mostrar(Datos.Estado estado) {
+        cargando.ocultar();
         this.estado = estado;
         Demo.configurarAviso(vista, estado.demo);
 

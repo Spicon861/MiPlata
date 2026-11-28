@@ -23,6 +23,13 @@
         <item name="android:windowLightStatusBar">@bool/barras_claras</item>
         <item name="android:windowLightNavigationBar">@bool/barras_claras</item>
 
+        <!-- Pantalla al abrir la app: fondo de la app, círculo verde y las barras
+             del logo creciendo (splash_animado.xml) -->
+        <item name="android:windowSplashScreenBackground">@color/surface_base</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/brand_primary</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_animado</item>
+        <item name="android:windowSplashScreenAnimationDuration">800</item>
+
         <!-- Componentes con el estilo de la app -->
         <item name="bottomNavigationStyle">@style/Widget.MiPlata.BottomNav</item>
     </style>

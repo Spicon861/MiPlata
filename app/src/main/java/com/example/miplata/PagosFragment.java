@@ -32,6 +32,8 @@ public class PagosFragment extends Fragment {
     private View vista;
     private LinearLayout historialContent;
     private Datos.Suscripcion suscripcion;
+    /** Animación de las barras hasta que llegan los datos la primera vez. */
+    private Cargando cargando;
     private boolean historialVisible = false;
     private boolean enDemo = false;
 
@@ -43,6 +45,8 @@ public class PagosFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        cargando = new Cargando(view);
+        cargando.mostrar();
         vista = view;
         historialContent = view.findViewById(R.id.historialContent);
 
@@ -81,6 +85,7 @@ public class PagosFragment extends Fragment {
     }
 
     private void mostrar(Datos.Estado estado) {
+        cargando.ocultar();
         enDemo = estado.demo;
         Demo.configurarAviso(vista, estado.demo);
 

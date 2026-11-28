@@ -102,15 +102,6 @@
                 android:layout_marginTop="@dimen/space_sm"
                 android:layout_marginHorizontal="0dp"/>
 
-            <!-- Visible hasta que llegan los datos del usuario -->
-            <com.google.android.material.progressindicator.LinearProgressIndicator
-                android:id="@+id/pbCargaInicio"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_sm"
-                android:indeterminate="true"
-                android:contentDescription="Cargando tus datos"/>
-
             <!-- Tarjeta de balance -->
             <LinearLayout
                 android:layout_width="match_parent"
@@ -334,5 +325,8 @@
         </LinearLayout>
 
     </ScrollView>
+
+    <!-- Animación de carga encima del contenido hasta que llegan los datos -->
+    <include layout="@layout/vista_cargando"/>
 
 </RelativeLayout>

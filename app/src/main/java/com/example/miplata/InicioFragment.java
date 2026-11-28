@@ -29,6 +29,8 @@ public class InicioFragment extends Fragment {
     private View vista;
     private boolean balanceVisible = true;
     private Datos.Suscripcion suscripcion;
+    /** Animación de las barras hasta que llegan los datos la primera vez. */
+    private Cargando cargando;
     private long balance, ingresosMes, gastosMes, gastosSemana, gastosSemanaPasada;
     /** Gasto de cada día de esta semana (lunes = 0), para el gráfico y su descripción hablada. */
     private float[] gastosPorDiaSemana = new float[7];
@@ -41,6 +43,8 @@ public class InicioFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        cargando = new Cargando(view);
+        cargando.mostrar();
         vista = view;
         setupEncabezado();
         setupChart();
@@ -89,7 +93,7 @@ public class InicioFragment extends Fragment {
 
     /** Se llama cada vez que cambian los datos del usuario (o entra/sale de la demo). */
     private void mostrar(Datos.Estado estado) {
-        vista.findViewById(R.id.pbCargaInicio).setVisibility(View.GONE);
+        cargando.ocultar();
         Demo.configurarAviso(vista, estado.demo);
 
         long inicioMes = Fechas.inicioMes(0);

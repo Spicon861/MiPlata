@@ -246,4 +246,7 @@
 
     </ScrollView>
 
+    <!-- Animación de carga encima del contenido hasta que llegan los datos -->
+    <include layout="@layout/vista_cargando"/>
+
 </RelativeLayout>

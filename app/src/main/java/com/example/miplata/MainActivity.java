@@ -2,7 +2,9 @@ package com.example.miplata;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.View;
+import android.view.ViewTreeObserver;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.util.Patterns;
@@ -25,20 +27,29 @@ public class MainActivity extends AppCompatActivity {
     private CheckBox cbRemember;
     private boolean passwordVisible = false;
 
+    /** Lo que dura la animación de las barras al abrir la app (themes.xml). */
+    private static final long DURACION_SPLASH_MS = 800;
+    private final long creada = SystemClock.uptimeMillis();
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Al terminar, la pantalla de inicio (logo animado) se desvanece en vez de cortarse
+        getSplashScreen().setOnExitAnimationListener(splash -> splash.animate()
+                .alpha(0f).setDuration(250).withEndAction(splash::remove).start());
 
         // Si ya hay sesión abierta y el usuario pidió que se le recordara, entra directo
+        // (después de que el logo termine de animarse)
         if (Sesion.usuario() != null) {
             if (Sesion.getRecordar(this)) {
-                irAInicio();
+                esperarAnimacionDeInicio(this::irAInicio);
                 return;
             }
             Sesion.auth().signOut();
         }
 
         setContentView(R.layout.activity_main);
+        esperarAnimacionDeInicio(null);
 
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
@@ -105,6 +116,32 @@ public class MainActivity extends AppCompatActivity {
         btnLogin.setEnabled(!cargando);
         findViewById(R.id.pbCargando).setVisibility(cargando ? View.VISIBLE : View.GONE);
         tvBtnLogin.setText(cargando ? "Ingresando…" : "Iniciar sesión");
+    }
+
+    /**
+     * Mantiene la pantalla de inicio hasta que las barras del logo terminan de
+     * crecer, para que la animación se vea completa aunque el teléfono sea rápido.
+     * despues (opcional) se ejecuta en ese momento, en vez de mostrar esta pantalla.
+     */
+    private void esperarAnimacionDeInicio(Runnable despues) {
+        View raiz = getWindow().getDecorView();
+        raiz.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            private boolean listo;
+
+            @Override
+            public boolean onPreDraw() {
+                if (listo) return despues == null;
+                if (SystemClock.uptimeMillis() - creada < DURACION_SPLASH_MS) return false;
+                listo = true;
+                if (despues == null) {
+                    raiz.getViewTreeObserver().removeOnPreDrawListener(this);
+                    return true;
+                }
+                // Va directo a Inicio sin dibujar esta pantalla (no se ve el login)
+                despues.run();
+                return false;
+            }
+        });
     }
 
     private void irAInicio() {

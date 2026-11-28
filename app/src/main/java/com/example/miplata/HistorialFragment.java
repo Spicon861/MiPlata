@@ -32,6 +32,8 @@ public class HistorialFragment extends Fragment {
     private TextView tvSinResultados;
 
     private Datos.Suscripcion suscripcion;
+    /** Animación de las barras hasta que llegan los datos la primera vez. */
+    private Cargando cargando;
     private List<Movimiento> movimientos = new ArrayList<>();
     /** Con fecha futura: se listan pero no suman en el resumen del mes. */
     private List<Movimiento> programados = new ArrayList<>();
@@ -48,6 +50,8 @@ public class HistorialFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        cargando = new Cargando(view);
+        cargando.mostrar();
         vista = view;
         ledgerContainer = view.findViewById(R.id.ledgerContainer);
         tvSinResultados = view.findViewById(R.id.tvSinResultados);
@@ -82,6 +86,7 @@ public class HistorialFragment extends Fragment {
     public void onStart() {
         super.onStart();
         suscripcion = Datos.escuchar(estado -> {
+            cargando.ocultar();
             Demo.configurarAviso(vista, estado.demo);
             movimientos = estado.movimientos;
             programados = estado.programados;
